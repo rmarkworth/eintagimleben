@@ -10,11 +10,13 @@
 <meta property="og:description" content="One animal, one whole day, one question children really ask. About three minutes an episode, every fact checked.">
 <meta property="og:image" content="https://rmarkworth.github.io/eintagimleben/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="de" href="../de/">
+<link rel="canonical" href="https://rmarkworth.github.io/eintagimleben/en/">
+<link rel="alternate" hreflang="de" href="https://rmarkworth.github.io/eintagimleben/de/">
+<link rel="alternate" hreflang="en" href="https://rmarkworth.github.io/eintagimleben/en/">
+<link rel="alternate" hreflang="x-default" href="https://rmarkworth.github.io/eintagimleben/">
 <link rel="icon" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="theme-color" content="#fbf6ea">
-<!-- canonical folgt, sobald die endgültige Adresse feststeht -->
 <meta name="site-kind" content="other">
 <meta name="page-type" content="product">
 <link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,9 +24,7 @@
 <link rel="stylesheet" href="../assets/system.css">
 <link rel="stylesheet" href="../assets/ui/cards.css">
 <link rel="stylesheet" href="../assets/motion/motion.css">
-<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="../assets/layout/layout.css">
-<link rel="stylesheet" href="../assets/icons/icon.css">
 <style>
 /* Schriften selbst gehostet (kein Aufruf bei Google): Bricolage Grotesque und Figtree, Lizenz in fonts/LIZENZ.txt */
 @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; src: url(../fonts/bricolage-latin.woff2) format("woff2"); }
@@ -43,7 +43,6 @@
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="../assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="../assets/moments/moments.js">
 <link rel="modulepreload" href="../assets/moments/lib.js">
@@ -64,6 +63,10 @@
   /* der Name im Schlussband ist länger als das Wort, das der Baukasten vorsieht: Größe von Hand je Breite */
   .close__word { font-size: clamp(34px, 8.6vw, 124px); letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
   @media (max-width: 639px) { .close__word { font-size: clamp(30px, 10.4vw, 48px); white-space: normal; text-wrap: balance; } }
+  /* menu marker: the section in view gets the 2px line, like the kit's page marker */
+  .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__link[aria-current="location"]::after { left: var(--s-2); right: var(--s-2); } }
+  @media (max-width: 1023px) { .nav.is-open .nav__link[aria-current="location"]::after { left: 0; right: auto; width: 24px; bottom: 10px; } }
 </style>
 </head>
 <body>
@@ -86,7 +89,7 @@
               <a href="#folgen">The owl<span>Why can't you hear it?</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#tag">
-              <div class="panel"><img class="frame__img" src="../img/landschaft-sommer.jpg" alt="A summer meadow with a big tree" data-source="client" data-subject="Kanal-Landschaft Sommer"></div>
+              <div class="panel"><img class="frame__img" src="../img/landschaft-sommer-800.jpg" loading="lazy" alt="A summer meadow with a big tree" data-source="client" data-subject="Kanal-Landschaft Sommer"></div>
               <span class="t-card">A whole day</span>
               <span class="t-small muted">How an episode goes</span>
             </a>
@@ -108,7 +111,7 @@
 
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
-    <img class="hero__bg" src="../img/landschaft-fruehling.jpg" alt="A blossoming tree on a spring meadow in morning light, a small pond beside it" style="--ly-pos: 30% 50%; --ly-pos-phone: 30% 50%" fetchpriority="high" data-source="client" data-subject="Kanal-Landschaft Frühling, Morgen">
+    <picture class="hero__bg"><source media="(max-width: 639px)" srcset="../img/landschaft-fruehling-handy-780.jpg"><img src="../img/landschaft-fruehling-1376.jpg" alt="A blossoming tree on a spring meadow in morning light, a small pond beside it" style="--ly-pos: 30% 50%; --ly-pos-phone: 30% 50%" fetchpriority="high" data-source="client" data-subject="Kanal-Landschaft Frühling, Morgen"></picture>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Animal videos for ages 5 to 8</h1>
@@ -127,17 +130,17 @@
         <article class="card card--row card--open span-4">
           <h3>Bee video</h3>
           <p>How is honey made?</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-biene.jpg" alt="A fluffy bee with big eyes and see-through wings" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
+          <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A fluffy bee with big eyes and see-through wings" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Mole video</h3>
           <p>How does a mole live underground?</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-maulwurf.jpg" alt="A mole with black fur and pink digging hands" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
+          <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1200.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A mole with black fur and pink digging hands" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Owl video</h3>
           <p>Why can't you hear an owl coming?</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-eule.jpg" alt="A barn owl with a pale, heart-shaped face" loading="lazy" data-source="client" data-subject="Figur Eule"></div>
+          <div class="panel"><img class="frame__img" src="../img/tier-eule-1024.jpg" srcset="../img/tier-eule-600.jpg 600w, ../img/tier-eule-1024.jpg 1024w" sizes="(max-width: 1023px) 100vw, 410px" alt="A barn owl with a pale, heart-shaped face" loading="lazy" data-source="client" data-subject="Figur Eule"></div>
         </article>
       </div>
     </div>
@@ -145,7 +148,7 @@
 
   <section class="section statement" id="aussage" data-moment="word-highlight" aria-label="Our promise">
     <div class="wrap">
-      <p class="mo-wh__text">Every fact is checked, nothing is made up. Each episode is lovingly animated and told at an easy pace, for watching together, <strong>wondering</strong> and asking more questions.</p>
+      <p class="mo-wh__text" role="group">Every fact is checked, nothing is made up. Each episode is lovingly animated and told at an easy pace, for watching together, <strong>wondering</strong> and asking more questions.</p>
     </div>
   </section>
 
@@ -157,17 +160,17 @@
           <li class="mo-pc__step">
             <h3>The start of the video</h3>
             <p>We are there when the animal wakes up, and we go with it through the day.</p>
-            <figure class="mo-pc__visual"><img src="../img/landschaft-sommer.jpg" alt="A summer meadow in bright midday light" width="1600" height="893" data-source="client" data-subject="Kanal-Landschaft Sommer, Mittag"></figure>
+            <figure class="mo-pc__visual"><img src="../img/landschaft-sommer-1376.jpg" srcset="../img/landschaft-sommer-800.jpg 800w, ../img/landschaft-sommer-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 50vw" loading="lazy" alt="A summer meadow in bright midday light" width="1376" height="768" data-source="client" data-subject="Kanal-Landschaft Sommer, Mittag"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>The question in the video</h3>
             <p>On the way we find out what children really want to know.</p>
-            <figure class="mo-pc__visual"><img src="../img/landschaft-herbst.jpg" alt="The same meadow in autumn evening light" width="1600" height="893" data-source="client" data-subject="Kanal-Landschaft Herbst, Abend"></figure>
+            <figure class="mo-pc__visual"><img src="../img/landschaft-herbst-1376.jpg" srcset="../img/landschaft-herbst-800.jpg 800w, ../img/landschaft-herbst-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 50vw" loading="lazy" alt="The same meadow in autumn evening light" width="1376" height="768" data-source="client" data-subject="Kanal-Landschaft Herbst, Abend"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>The end of the video</h3>
             <p>In the end the animal goes to sleep, and the episode is over after about three minutes.</p>
-            <figure class="mo-pc__visual"><img src="../img/landschaft-winter.jpg" alt="The same meadow in winter at the blue hour, the pond frozen over" width="1600" height="893" data-source="client" data-subject="Kanal-Landschaft Winter, blaue Stunde"></figure>
+            <figure class="mo-pc__visual"><img src="../img/landschaft-winter-1376.jpg" srcset="../img/landschaft-winter-800.jpg 800w, ../img/landschaft-winter-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 50vw" loading="lazy" alt="The same meadow in winter at the blue hour, the pond frozen over" width="1376" height="768" data-source="client" data-subject="Kanal-Landschaft Winter, blaue Stunde"></figure>
           </li>
         </ol>
       </div>
@@ -187,7 +190,7 @@
         </ul>
       </div>
       <div class="span-6 start-7">
-        <figure class="kanal__bild"><img src="../img/fuchs.jpg" alt="A fox looking friendly into the camera" loading="lazy" data-source="client" data-subject="Channel mascot fox"></figure>
+        <figure class="kanal__bild"><img src="../img/fuchs-800.jpg" srcset="../img/fuchs-400.jpg 400w, ../img/fuchs-800.jpg 800w" sizes="(max-width: 1023px) 100vw, 628px" alt="A fox looking friendly into the camera" loading="lazy" data-source="client" data-subject="Channel mascot fox"></figure>
       </div>
     </div>
   </section>
@@ -226,5 +229,39 @@
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
+<script type="module">
+/* Menü: Beschriftung des Aufklappknopfs in der Seitensprache (der Baukasten setzt sie englisch), Marke für den sichtbaren Abschnitt */
+const knopf = document.querySelector('.nav__expand');
+const beschrifte = () => knopf && knopf.setAttribute('aria-label', 'Show episode links');
+beschrifte(); setTimeout(beschrifte, 0); addEventListener('load', beschrifte);
+const links = [...document.querySelectorAll('.nav__links > .nav__item > .nav__link')];
+const ziel = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+const markiere = a => links.forEach(l => l === a ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current'));
+const hero = document.querySelector('main > section');
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  if (e.target === hero) markiere(null); else if (ziel.has(e.target.id)) markiere(ziel.get(e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+if (hero) io.observe(hero);
+ziel.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+/* phone menu: the kit puts the button after the links, so focus moves into the menu on open, the page behind is inert and Tab wraps */
+const kopf = document.querySelector('.nav');
+const toggle = kopf && kopf.querySelector('.nav__toggle');
+const hinten = [...document.querySelectorAll('main, footer, .actionbar')];
+const imMenu = () => [...kopf.querySelectorAll('a[href], button')].filter(e => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden');
+if (kopf && toggle) {
+  new MutationObserver(() => {
+    const offen = kopf.classList.contains('is-open');
+    hinten.forEach(e => { e.inert = offen; });
+    if (offen) { const erstes = kopf.querySelector('.nav__links a'); if (erstes) erstes.focus(); }
+  }).observe(kopf, { attributes: true, attributeFilter: ['class'] });
+  kopf.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !kopf.classList.contains('is-open')) return;
+    const alle = imMenu(), erstes = alle[0], letztes = alle[alle.length - 1];
+    if (e.shiftKey && document.activeElement === erstes) { e.preventDefault(); letztes.focus(); }
+    else if (!e.shiftKey && document.activeElement === letztes) { e.preventDefault(); erstes.focus(); }
+  });
+}
+</script>
 </body>
 </html>
