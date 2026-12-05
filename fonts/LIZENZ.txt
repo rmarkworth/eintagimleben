@@ -1,3 +1,10 @@
-Luckiest Guy (c) Astigmatic. Apache License, Version 2.0.
-https://www.apache.org/licenses/LICENSE-2.0
-Quelle: https://github.com/google/fonts (Ordner apache/luckiestguy)
+Bricolage Grotesque (c) The Bricolage Grotesque Project Authors. SIL Open Font License 1.1.
+Quelle: https://github.com/google/fonts (Ordner ofl/bricolagegrotesque), Datei bricolage-latin.woff2.
+
+Figtree (c) The Figtree Project Authors. SIL Open Font License 1.1.
+Quelle: https://github.com/google/fonts (Ordner ofl/figtree), Datei figtree-latin.woff2.
+
+Beide Dateien sind die Latin-Teilschrift von Google Fonts (fonts.gstatic.com), hier selbst gehostet, damit beim Seitenaufruf nichts bei Google geladen wird.
+Lizenztext: https://openfontlicense.org/ (OFL 1.1). Die Zuordnung der Lizenz zu den beiden Familien ist aus dem Google-Fonts-Repo uebernommen und nicht im Einzelnen gegengeprueft.
+
+Die Kanalschrift Luckiest Guy (Apache 2.0) steckt nur in den Bildern der Wortmarke (img/logo-*.png), nicht als Schriftdatei.

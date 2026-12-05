@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ein Tag im Leben der Tiere · A Day in an Animal's Life</title>
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css">
+<style>
+  html { background: #fbf6ea; color: #3a2a1e; font: 18px/1.5 system-ui, sans-serif; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; text-align: center; }
+  .wahl { display: grid; gap: 16px; justify-items: center; padding: 24px; }
+  .wahl img { border-radius: 50%; }
+  .wahl a { display: block; min-width: 200px; padding: 12px 24px; border-radius: 2px; background: #c4302b; color: #fbf6ea; font-weight: 500; text-decoration: none; }
+  .wahl a:hover, .wahl a:focus-visible { background: #a82823; }
+</style>
 <script>
   // Sprache wählen: zuerst die eigene Wahl (Sprachlink auf den Seiten), sonst die Browsersprache.
   (function () {
@@ -26,9 +33,9 @@
 </head>
 <body>
 <div class="wahl">
-  <p><img src="img/fuchs.jpg" alt="" width="128" height="128" style="border-radius:50%"></p>
-  <a class="knopf" href="de/">Deutsch</a>
-  <a class="knopf" href="en/">English</a>
+  <img src="img/fuchs.jpg" alt="" width="128" height="128">
+  <a href="de/">Deutsch</a>
+  <a href="en/">English</a>
 </div>
 </body>
 </html>
