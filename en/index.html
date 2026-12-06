@@ -3,13 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A Day in an Animal's Life: animal videos for ages 5 to 8</title>
-<meta name="description" content="Each episode follows one animal from waking up to going to sleep and answers a question children ask. About three minutes, every fact checked.">
+<title>Animal Videos for Kids: A Day in an Animal&#x27;s Life</title>
+<meta name="description" content="Animal videos for kids aged 5 to 8: each episode answers one animal question, with facts and sources on pages of their own for parents and teachers.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="A Day in an Animal's Life: animal videos for ages 5 to 8">
-<meta property="og:description" content="One animal, one whole day, one question children really ask. About three minutes an episode, every fact checked.">
+<meta property="og:site_name" content="Ein Tag im Leben der Tiere">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://rmarkworth.github.io/eintagimleben/en/">
+<meta property="og:title" content="Animal Videos for Kids: A Day in an Animal&#x27;s Life">
+<meta property="og:description" content="Animal videos for kids aged 5 to 8: each episode answers one animal question, with facts and sources on pages of their own for parents and teachers.">
 <meta property="og:image" content="https://rmarkworth.github.io/eintagimleben/img/share.jpg">
+<meta property="og:image:secure_url" content="https://rmarkworth.github.io/eintagimleben/img/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blossoming apple tree on a spring meadow in the morning light">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Animal Videos for Kids: A Day in an Animal&#x27;s Life">
+<meta name="twitter:description" content="Animal videos for kids aged 5 to 8: each episode answers one animal question, with facts and sources on pages of their own for parents and teachers.">
+<meta name="twitter:image" content="https://rmarkworth.github.io/eintagimleben/img/share.jpg">
+<meta name="twitter:image:alt" content="A blossoming apple tree on a spring meadow in the morning light">
 <link rel="canonical" href="https://rmarkworth.github.io/eintagimleben/en/">
 <link rel="alternate" hreflang="de" href="https://rmarkworth.github.io/eintagimleben/de/">
 <link rel="alternate" hreflang="en" href="https://rmarkworth.github.io/eintagimleben/en/">
@@ -76,7 +88,50 @@
   .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
   @media (min-width: 1024px) and (max-width: 1279px) { .nav__link[aria-current="location"]::after { left: var(--s-2); right: var(--s-2); } }
   @media (max-width: 1023px) { .nav.is-open .nav__link[aria-current="location"]::after { left: 0; right: auto; width: 24px; bottom: 10px; } }
+  /* inhalt-v2 */
+  /* Folgenkarten: die Frage ist die Ueberschrift und der Link, der Anreisser steht darunter; die ganze Karte ist klickbar */
+  .card--link h3 a { text-decoration: none; }
+  .card--link h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+  .card--link:hover h3 a, .card--link h3 a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  .card--link:has(h3 a:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
+  @media (max-width: 767px) { #folgen .card--link { grid-template-areas: "bild titel" "bild link"; } }
+  /* Aussage als Bildband mit dunklem Verlauf */
+  #aussage { position: relative; isolation: isolate; color: #fff; --ink: #fff; --bg: #17130d; --accent: #fff; }
+  #aussage::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,11,7,.86) 0%, rgba(14,11,7,.7) 48%, rgba(14,11,7,.45) 100%); }
+  #aussage > .wrap { position: relative; z-index: 2; }
+  #aussage .mo-wh__text { color: #fff; }
+  @media (max-width: 1023px) { #aussage::before { background: rgba(14,11,7,.72); } }
+  /* So pruefen wir: dunkles Farbband */
+  #pruefung { background: var(--p-inv-bg); color: var(--p-inv-ink); --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --line: rgba(251,246,234,.28); --accent: var(--p-inv-ink); }
+  #pruefung :is(h2, h3, p, li, span) { color: var(--p-inv-ink); }
+  #pruefung .rows__name { color: var(--p-inv-ink); }
+  #pruefung a { color: var(--p-inv-ink); text-decoration: underline; text-underline-offset: 4px; }
+  #pruefung a:focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 2px; }
+  #pruefung .frame { aspect-ratio: 16 / 9; align-self: stretch; width: 100%; margin: 0; min-height: 0; }
+  #pruefung .wer { margin-top: var(--s-3); }
+  #pruefung .wer h3 { margin: 0 0 var(--s-2); }
+  #pruefung .wer .ki { margin: var(--s-3) 0 0; font-size: var(--t-small); color: var(--p-inv-ink); max-width: 56ch; }
+  #pruefung .wer h3 { font-size: var(--t-lead); }
+  #folgen .bald-h { margin: var(--s-6) 0 var(--s-3); font-size: var(--t-lead); }
+  #folgen .bald-h + .grid h4 { margin: 0; font-size: var(--t-body); font-weight: 600; }
+  /* Handy: Abschnitte fuellen zwei ganze Bildschirme (Inhalt verteilt sich), Bilder gross */
+  @media (max-width: 767px) {
+    :is(#eltern, #folgen, #pruefung) { --hm: 2; }
+    :is(#eltern, #folgen, #pruefung) > .wrap { display: flex; flex-direction: column; justify-content: space-between; row-gap: var(--s-5); }
+    :is(#eltern, #pruefung) > .wrap > .split-col { display: flex; flex-direction: column; justify-content: space-between; row-gap: var(--s-4); }
+    #eltern > .wrap > .frame, #pruefung .split-col .frame { aspect-ratio: auto; width: 100%; align-self: stretch; flex: 1 1 auto; margin: 0; min-height: 342px; }
+    #eltern > .wrap > .frame .frame__img, #pruefung .split-col .frame .frame__img { width: 100%; height: 100%; object-fit: cover; }
+    #eltern > .wrap > .frame .frame__img { object-position: 70% 50%; }
+    #pruefung .split-col .frame .frame__img { object-position: 12% 60%; }
+    #folgen > .wrap > .grid { flex: 1 0 auto; align-content: space-between; row-gap: var(--s-4); }
+    #kanal .kanal__bild { aspect-ratio: 4 / 3; margin-top: var(--s-5); }
+    #kanal a.rows__value, footer#contact .btn { transition: none; }
+    #tag { min-height: calc(2 * 100vh); min-height: calc(2 * 100lvh); }
+  }
+  #tag .mo-pc__step p a { display: inline-block; margin-top: var(--s-2); }
+/* /inhalt-v2 */
 </style>
+<script type="application/ld+json" id="ld-kanal">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://rmarkworth.github.io/eintagimleben/#kanal", "name": "A Day in an Animal's Life", "url": "https://rmarkworth.github.io/eintagimleben/en/", "founder": {"@type": "Person", "name": "Ronald Markworth", "url": "https://roncartoons.de/"}, "sameAs": ["https://www.youtube.com/@EinTagImLebenDerTiere", "https://www.youtube.com/@ADayInAnAnimalsLife"]}, {"@type": "WebSite", "name": "Animal Videos for Kids: A Day in an Animal's Life", "url": "https://rmarkworth.github.io/eintagimleben/en/", "inLanguage": "en", "publisher": {"@id": "https://rmarkworth.github.io/eintagimleben/#kanal"}}]}</script>
 </head>
 <body>
 <!-- type: product (Kanalseite einer Kinder-Tiervideo-Reihe; Bilder = eigene Kanalkunst)
@@ -87,7 +142,7 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><img src="../img/logo-en.png" alt="A Day in an Animal's Life" width="237" height="28"></a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#konzept">Concept</a></div>
+      <div class="nav__item"><a class="nav__link" href="#eltern">For parents</a></div>
       <div class="nav__item">
         <a class="nav__link" href="#folgen">Episodes <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
@@ -95,13 +150,13 @@
             <div class="menu-col span-4">
               <p class="t-label">The questions</p>
               <a href="bee/">The bee<span>How is honey made?</span></a>
-              <a href="#bald">The dog<span>How does it sense the world?</span></a>
+              <a href="#folgen">The dog<span>How does it sense the world?</span></a>
               <a href="mole/">The mole<span>How does it live below ground?</span></a>
             </div>
             <div class="menu-col span-4 start-5">
               <p class="t-label" aria-hidden="true" style="visibility:hidden">&nbsp;</p>
               <a href="fox/">The fox<span>How does it find food?</span></a>
-              <a href="#bald">The hedgehog<span>How do the spines protect it?</span></a>
+              <a href="#folgen">The hedgehog<span>How do the spines protect it?</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#tag">
               <div class="panel"><img class="frame__img" src="../img/landschaft-sommer-800.jpg" loading="lazy" alt="A summer meadow with a big tree" data-source="client" data-subject="Kanal-Landschaft Sommer"></div>
@@ -112,6 +167,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#tag">A day</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pruefung">Facts</a></div>
       <div class="nav__item"><a class="nav__link" href="#kanal">Channel</a></div>
     </nav>
     <div class="nav__actions">
@@ -129,104 +185,125 @@
     <picture class="hero__bg"><source media="(max-width: 639px)" srcset="../img/landschaft-fruehling-handy-780.jpg"><img src="../img/landschaft-fruehling-1376.jpg" alt="A blossoming tree on a spring meadow in morning light, a small pond beside it" style="--ly-pos: 30% 50%; --ly-pos-phone: 30% 50%" fetchpriority="high" data-source="client" data-subject="Kanal-Landschaft Frühling, Morgen"></picture>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <h1 id="hero-h">Animal videos for ages 5 to 8</h1>
-        <p class="hero__lead">“A Day in an Animal's Life” follows one animal from waking up to going to sleep in every episode. About three minutes, told at an easy pace.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://www.youtube.com/@ADayInAnAnimalsLife">Watch the channel on YouTube<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#folgen">See the questions</a></div>
+        <h1 id="hero-h">Animal videos for kids</h1>
+        <p class="hero__lead">Each episode answers one kids’ question, about 3 minutes, for ages 5 to 8.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://www.youtube.com/@ADayInAnAnimalsLife">Watch the channel on YouTube<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#folgen">Go to the episodes</a></div>
       </div>
     </div></div>
   </section>
 
-  <section class="section" id="konzept" aria-labelledby="konzept-h">
+  <section class="section" id="eltern" aria-labelledby="eltern-h">
     <div class="wrap grid fill">
       <div class="span-6 split-col">
         <div class="section-head">
-          <h2 id="konzept-h">How every animal video is built</h2>
+          <h2 id="eltern-h">For parents and teachers: how it works</h2>
         </div>
+        <p class="t-lead">Children ask how a fox finds mice or what a mole does underground. Each episode takes such a question seriously and answers it with facts that are backed up.</p>
         <ul class="rows">
-          <li><span class="rows__name">One animal</span><p>Each episode follows one animal from waking up to going to sleep.</p></li>
-          <li><span class="rows__name">One question</span><p>It answers a question children really ask. How does a fox find its food?</p></li>
-          <li><span class="rows__name">Checked facts</span><p>Every statement is in a fact sheet with sources. What isn't backed up stays out of the episode.</p></li>
-          <li><span class="rows__name">Told calmly</span><p>About three minutes, always the same voice and the same look. Made for ages 5 to 8.</p></li>
+          <li><span class="rows__name">Watch together</span><p>Watch an episode together and talk afterwards about the question it answered. Each episode page has answers to typical children’s questions, such as “Do bees hibernate?” or “Is a mole blind?”.</p></li>
+          <li><span class="rows__name">Read up yourself</span><p>Every episode has a page of its own with the facts and the sources behind them. That lets you check what your child saw and keep reading.</p></li>
+          <li><span class="rows__name">In nursery and primary school</span><p>An episode can start a conversation in circle time or a science lesson: watch it, talk about the question, then read up on the episode page.</p></li>
         </ul>
       </div>
-      <figure class="span-6 frame frame--photo m-zoom"><img class="frame__img" src="../img/szene-fuchs-abend-1376.jpg" srcset="../img/szene-fuchs-abend-700.jpg 700w, ../img/szene-fuchs-abend-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 640px" alt="A fox in the snow, the sun setting behind it and big flakes falling" loading="lazy" data-source="client" data-subject="Szene Fuchs"></figure>
+      <figure class="span-6 frame frame--photo m-zoom"><img class="frame__img" src="../img/szene-fuchs-abend-1376.jpg" alt="A fox in the snow, the sun setting behind it and big flakes falling" loading="lazy" data-source="client" data-subject="Szene Fuchs"></figure>
     </div>
   </section>
 
-  <section class="section" id="folgen" aria-labelledby="folgen-h">
+  <section class="section" id="folgen" style="--h: 2" aria-labelledby="folgen-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="folgen-h">The first animal videos. <span class="muted">Each has its own page with facts and sources.</span></h2>
+        <h2 id="folgen-h">The first animal videos</h2>
       </div>
       <div class="grid">
         <article class="card card--row card--open card--link span-4">
-          <h3>3-minute episode with the bee</h3>
-          <p><a href="bee/">Honeybee: How is honey made?</a></p>
+          <h3><a href="bee/">Honeybee video: How is honey made?</a></h3>
+          <p>From nectar to honey, the waggle dance and how a colony gets through winter.</p>
           <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A fluffy bee with big eyes and see-through wings" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
         </article>
         <article class="card card--row card--open card--link span-4">
-          <h3>3-minute episode with the mole</h3>
-          <p><a href="mole/">Mole: How does it live underground?</a></p>
+          <h3><a href="mole/">Mole video: How does it live underground?</a></h3>
+          <p>Tunnels, molehills and nest, what it eats and how it gets around without good eyesight.</p>
           <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1200.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A mole with black fur and pink digging hands" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
         </article>
         <article class="card card--row card--open card--link span-4">
-          <h3>3-minute episode with the fox</h3>
-          <p><a href="fox/">Fox: How does it find food?</a></p>
+          <h3><a href="fox/">Fox video: How does it find food?</a></h3>
+          <p>How it hears mice even under the snow, when it is out and about and where it sleeps.</p>
           <div class="panel"><img class="frame__img" src="../img/tier-fuchs-1200.jpg" srcset="../img/tier-fuchs-600.jpg 600w, ../img/tier-fuchs-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A fox with russet fur and big ears" loading="lazy" data-source="client" data-subject="Figur Fuchs"></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="bald" aria-labelledby="bald-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="bald-h">More animal videos in progress. <span class="muted">Dog and hedgehog get their own pages too.</span></h2>
-      </div>
+      <h3 class="bald-h" id="bald-h">Coming soon: dog and hedgehog videos</h3>
       <div class="grid">
         <article class="card card--row card--open span-6">
-          <h3>Dog video</h3>
-          <p>How does a dog sense the world?</p>
+          <h4>Dog: How does it sense the world?</h4>
+          <p>Episode in progress.</p>
           <div class="panel"><img class="frame__img" src="../img/tier-hund-1200.jpg" srcset="../img/tier-hund-600.jpg 600w, ../img/tier-hund-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 620px" alt="A beagle with floppy ears and friendly eyes" loading="lazy" data-source="client" data-subject="Figur Hund"></div>
         </article>
         <article class="card card--row card--open span-6">
-          <h3>Hedgehog video</h3>
-          <p>How do a hedgehog's spines protect it?</p>
+          <h4>Hedgehog: How do its spines protect it?</h4>
+          <p>Episode in progress.</p>
           <div class="panel"><img class="frame__img" src="../img/tier-igel-1200.jpg" srcset="../img/tier-igel-600.jpg 600w, ../img/tier-igel-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 620px" alt="A hedgehog with a brown face and pale spines" loading="lazy" data-source="client" data-subject="Figur Igel"></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section statement" id="aussage" data-moment="word-highlight" aria-label="Our promise">
+
+  <section class="section statement grow" id="aussage" data-moment="word-highlight" aria-label="Our promise">
+    <picture class="layer" aria-hidden="true"><img src="../img/folge-biene-i-1376.jpg" alt="" loading="lazy" data-source="client" data-subject="Szene Biene Stock Wiese"></picture>
     <div class="wrap">
-      <p class="mo-wh__text" role="group">Every fact is checked, nothing is made up. Each episode is lovingly animated and told at an easy pace, for watching together, <strong>wondering</strong> and asking more questions.</p>
+      <p class="mo-wh__text" role="group">What isn’t backed up stays out of the episode. Behind every statement stands a <strong>source</strong> to read up on.</p>
     </div>
   </section>
 
-  <section class="section" id="tag" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="tag-h">
+  <section class="section" id="tag" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="tag-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="tag-h">A whole day in every video</h2>
+        <h2 id="tag-h">A day in an animal&#x27;s life, told through the fox</h2>
+        <p class="t-lead">When the fox rests and when it hunts is on its episode page, with sources.</p>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>The start of the video</h3>
-            <p>We are there when the animal wakes up, and we go with it through the day.</p>
+            <h3>1. Midday: the fox rests</h3>
+            <p>To rest, the red fox seeks out sheltered spots, which it often changes.<br><a class="link" href="fox/#t-tagesablauf">When the fox is out and about</a></p>
             <figure class="mo-pc__visual"><img src="../img/landschaft-sommer-1376.jpg" srcset="../img/landschaft-sommer-800.jpg 800w, ../img/landschaft-sommer-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 50vw" loading="lazy" alt="A summer meadow in bright midday light" width="1376" height="768" data-source="client" data-subject="Kanal-Landschaft Sommer, Mittag"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>The question in the video</h3>
-            <p>On the way we find out what children really want to know.</p>
+            <h3>2. Evening: the fox becomes active</h3>
+            <p>At dusk the fox becomes active. It also sees well in low light.<br><a class="link" href="fox/#t-tagesablauf">Where it rests and when it hunts</a></p>
             <figure class="mo-pc__visual"><img src="../img/landschaft-herbst-1376.jpg" srcset="../img/landschaft-herbst-800.jpg 800w, ../img/landschaft-herbst-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 50vw" loading="lazy" alt="The same meadow in autumn evening light" width="1376" height="768" data-source="client" data-subject="Kanal-Landschaft Herbst, Abend"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>The end of the video</h3>
-            <p>In the end the animal goes to sleep, and the episode is over after about three minutes.</p>
+            <h3>3. Night: the fox listens</h3>
+            <p>When hunting mice the fox listens, tilts its head and pounces, even on prey under the snow. It finds it mainly by hearing.<br><a class="link" href="fox/#t-nahrung">How the fox finds its food</a></p>
             <figure class="mo-pc__visual"><img src="../img/landschaft-winter-1376.jpg" srcset="../img/landschaft-winter-800.jpg 800w, ../img/landschaft-winter-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 50vw" loading="lazy" alt="The same meadow in winter at the blue hour, the pond frozen over" width="1376" height="768" data-source="client" data-subject="Kanal-Landschaft Winter, blaue Stunde"></figure>
           </li>
         </ol>
       </div>
       <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="pruefung" aria-labelledby="pruefung-h">
+    <div class="wrap grid fill">
+      <div class="span-6 split-col">
+        <div class="section-head">
+          <h2 id="pruefung-h">How we check the facts in every video</h2>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Fact sheet first</span><p>Before a word is written, every statement sits in a fact sheet with its source and where to find it.</p></li>
+          <li><span class="rows__name">Independent cross-check</span><p>A second, separate step opens the sources itself and looks for evidence against each statement.</p></li>
+          <li><span class="rows__name">Two sources, three levels</span><p>Every statement needs two independent sources, at least one scholarly (level A) or from an expert institution (level B). Reference works (level C) may only add.</p></li>
+          <li><span class="rows__name">Caution instead of guessing</span><p>If something holds only for some species or regions, it says so. What is disputed stays out.</p></li>
+          <li><span class="rows__name">Sources to read</span><p>Every episode page lists all its sources by number, and each statement points to its number.</p></li>
+        </ul>
+      </div>
+      <div class="span-6 split-col">
+        <figure class="frame frame--photo m-zoom"><img class="frame__img" src="../img/folge-maulwurf-d-1376.jpg" alt="A mole in its tunnel underground, a root behind it" loading="lazy" data-source="client" data-subject="Szene Maulwurf Gang"></figure>
+        <div class="wer">
+          <h3>Who makes the videos?</h3>
+          <p>“A Day in an Animal’s Life” is a channel by Ronald Markworth. More from him at <a href="https://roncartoons.de/">roncartoons.de</a>. An episode goes online only after he has approved it.</p>
+          <p class="ki">Images and videos are made with AI. They show some things pictorially so that children understand them, such as the mole’s tunnels or scent trails. The facts behind them are checked.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -252,7 +329,7 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">A day with an animal awaits</h2><p class="t-lead">For watching together, wondering and asking more questions.</p></div>
+        <div><h2 id="close-h">A day with an animal awaits</h2><p class="t-lead">Watch an episode with your child.</p></div>
         <a class="btn btn--primary" href="https://www.youtube.com/@ADayInAnAnimalsLife">Watch the channel on YouTube<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">A Day in an Animal's Life</p>
@@ -334,8 +411,8 @@ if (kopf && toggle) {
 })();
 /* Handy-Leiste ausblenden, solange die Fußzeile im Bild ist (die hat ihren eigenen YouTube-Knopf; die Leiste deckt sonst Links ab) */
 (() => {
-  const leiste = document.querySelector('.actionbar'), fuss = document.querySelector('footer');
-  if (leiste && fuss && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { leiste.style.visibility = e.isIntersecting ? 'hidden' : ''; }).observe(fuss);
+  const leiste = document.querySelector('.actionbar'), fuss = [...document.querySelectorAll('footer, #kanal')];
+  if (leiste && fuss.length && 'IntersectionObserver' in window) { const sichtbar = new Set(); const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? sichtbar.add(e.target) : sichtbar.delete(e.target)); leiste.style.visibility = sichtbar.size ? 'hidden' : ''; }); fuss.forEach(x => io.observe(x)); }
 })();
 </script>
 </body>
