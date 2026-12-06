@@ -54,6 +54,12 @@
   #konzept .frame { aspect-ratio: 16 / 9; align-self: start; margin: 0; min-height: 0; }
   @media (min-width: 1024px) { #konzept { --padt: 200px; } }
   .card h3 a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -11px; }
+  .card--link { position: relative; }
+  .card--link p a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .card--link p a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+  .card--link:hover p a, .card--link p a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  .card--link:has(p a:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
+  @media (max-width: 767px) { #folgen .card--link { display: grid; grid-template-columns: 46% 1fr; grid-template-areas: "bild titel" "bild link"; column-gap: var(--s-3); align-content: center; align-items: center; } #folgen .card--link h3 { grid-area: titel; align-self: end; } #folgen .card--link p { grid-area: link; align-self: start; } #folgen .card--link .panel { grid-area: bild; aspect-ratio: 1; --p-h: 0px; } }
   #kanal .kanal__bild { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(680px, var(--ly-fit)); }
   #kanal .kanal__bild > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 1023px) { #kanal .kanal__bild { height: auto; aspect-ratio: 1 / 1; margin-top: var(--s-7); } }
@@ -153,19 +159,19 @@
         <h2 id="folgen-h">The first animal videos. <span class="muted">Each has its own page with facts and sources.</span></h2>
       </div>
       <div class="grid">
-        <article class="card card--row card--open span-4">
-          <h3><a href="bee/">Bee video</a></h3>
-          <p>How is honey made?</p>
+        <article class="card card--row card--open card--link span-4">
+          <h3>3-minute episode with the bee</h3>
+          <p><a href="bee/">Honeybee: How is honey made?</a></p>
           <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A fluffy bee with big eyes and see-through wings" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
         </article>
-        <article class="card card--row card--open span-4">
-          <h3><a href="mole/">Mole video</a></h3>
-          <p>How does a mole live underground?</p>
+        <article class="card card--row card--open card--link span-4">
+          <h3>3-minute episode with the mole</h3>
+          <p><a href="mole/">Mole: How does it live underground?</a></p>
           <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1200.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A mole with black fur and pink digging hands" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
         </article>
-        <article class="card card--row card--open span-4">
-          <h3><a href="fox/">Fox video</a></h3>
-          <p>How does a fox find its food?</p>
+        <article class="card card--row card--open card--link span-4">
+          <h3>3-minute episode with the fox</h3>
+          <p><a href="fox/">Fox: How does it find food?</a></p>
           <div class="panel"><img class="frame__img" src="../img/tier-fuchs-1200.jpg" srcset="../img/tier-fuchs-600.jpg 600w, ../img/tier-fuchs-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A fox with russet fur and big ears" loading="lazy" data-source="client" data-subject="Figur Fuchs"></div>
         </article>
       </div>

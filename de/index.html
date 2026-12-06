@@ -54,6 +54,12 @@
   #konzept .frame { aspect-ratio: 16 / 9; align-self: start; margin: 0; min-height: 0; }
   @media (min-width: 1024px) { #konzept { --padt: 200px; } }
   .card h3 a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -11px; }
+  .card--link { position: relative; }
+  .card--link p a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .card--link p a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+  .card--link:hover p a, .card--link p a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  .card--link:has(p a:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
+  @media (max-width: 767px) { #folgen .card--link { display: grid; grid-template-columns: 46% 1fr; grid-template-areas: "bild titel" "bild link"; column-gap: var(--s-3); align-content: center; align-items: center; } #folgen .card--link h3 { grid-area: titel; align-self: end; } #folgen .card--link p { grid-area: link; align-self: start; } #folgen .card--link .panel { grid-area: bild; aspect-ratio: 1; --p-h: 0px; } }
   #kanal .kanal__bild { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(680px, var(--ly-fit)); }
   #kanal .kanal__bild > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 1023px) { #kanal .kanal__bild { height: auto; aspect-ratio: 1 / 1; margin-top: var(--s-7); } }
@@ -153,19 +159,19 @@
         <h2 id="folgen-h">Die ersten Folgen. <span class="muted">Jede hat eine Seite mit Fakten und Quellen.</span></h2>
       </div>
       <div class="grid">
-        <article class="card card--row card--open span-4">
-          <h3><a href="biene/">Folge mit der Biene</a></h3>
-          <p>Wie entsteht eigentlich Honig?</p>
+        <article class="card card--row card--open card--link span-4">
+          <h3>Folge mit der Biene</h3>
+          <p><a href="biene/">Honigbiene: Wie entsteht Honig?</a></p>
           <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Eine flauschige Biene mit großen Augen und durchsichtigen Flügeln" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
         </article>
-        <article class="card card--row card--open span-4">
-          <h3><a href="maulwurf/">Folge mit dem Maulwurf</a></h3>
-          <p>Wie lebt ein Maulwurf unter der Erde?</p>
+        <article class="card card--row card--open card--link span-4">
+          <h3>Folge mit dem Maulwurf</h3>
+          <p><a href="maulwurf/">Maulwurf: Wie lebt er unter der Erde?</a></p>
           <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1200.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Maulwurf mit schwarzem Fell und rosa Grabhänden" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
         </article>
-        <article class="card card--row card--open span-4">
-          <h3><a href="fuchs/">Folge mit dem Fuchs</a></h3>
-          <p>Wie findet ein Fuchs sein Futter?</p>
+        <article class="card card--row card--open card--link span-4">
+          <h3>Folge mit dem Fuchs</h3>
+          <p><a href="fuchs/">Fuchs: Wie findet er sein Futter?</a></p>
           <div class="panel"><img class="frame__img" src="../img/tier-fuchs-1200.jpg" srcset="../img/tier-fuchs-600.jpg 600w, ../img/tier-fuchs-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Fuchs mit rotbraunem Fell und großen Ohren" loading="lazy" data-source="client" data-subject="Figur Fuchs"></div>
         </article>
       </div>
