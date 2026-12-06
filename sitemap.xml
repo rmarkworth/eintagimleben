@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://rmarkworth.github.io/eintagimleben/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://rmarkworth.github.io/eintagimleben/de/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://rmarkworth.github.io/eintagimleben/en/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://rmarkworth.github.io/eintagimleben/de/impressum.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://rmarkworth.github.io/eintagimleben/de/datenschutz.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/de/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/en/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/de/biene/</loc><lastmod>2026-12-06</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://rmarkworth.github.io/eintagimleben/de/biene/"/><xhtml:link rel="alternate" hreflang="en" href="https://rmarkworth.github.io/eintagimleben/en/bee/"/></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/en/bee/</loc><lastmod>2026-12-06</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://rmarkworth.github.io/eintagimleben/en/bee/"/><xhtml:link rel="alternate" hreflang="de" href="https://rmarkworth.github.io/eintagimleben/de/biene/"/></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/de/fuchs/</loc><lastmod>2026-12-06</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://rmarkworth.github.io/eintagimleben/de/fuchs/"/><xhtml:link rel="alternate" hreflang="en" href="https://rmarkworth.github.io/eintagimleben/en/fox/"/></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/en/fox/</loc><lastmod>2026-12-06</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://rmarkworth.github.io/eintagimleben/en/fox/"/><xhtml:link rel="alternate" hreflang="de" href="https://rmarkworth.github.io/eintagimleben/de/fuchs/"/></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/de/maulwurf/</loc><lastmod>2026-12-06</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://rmarkworth.github.io/eintagimleben/de/maulwurf/"/><xhtml:link rel="alternate" hreflang="en" href="https://rmarkworth.github.io/eintagimleben/en/mole/"/></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/en/mole/</loc><lastmod>2026-12-06</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://rmarkworth.github.io/eintagimleben/en/mole/"/><xhtml:link rel="alternate" hreflang="de" href="https://rmarkworth.github.io/eintagimleben/de/maulwurf/"/></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/de/impressum.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rmarkworth.github.io/eintagimleben/de/datenschutz.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
