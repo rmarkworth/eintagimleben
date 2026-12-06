@@ -47,8 +47,25 @@
 <link rel="modulepreload" href="../assets/moments/pinned-chapters/moment.js">
 <link rel="modulepreload" href="../assets/moments/word-highlight/moment.js">
 <style>
-  #folgen .panel { --p-h: 390px; }
-  @media (max-width: 639px) { #folgen .panel { --p-h: 190px; } }
+  #folgen .panel { --p-h: 520px; }
+  @media (max-width: 639px) { #folgen .panel { --p-h: 150px; } }
+  /* Einblicke: vier Bilder in zwei Reihen (5 + 7, 5 + 7 von 12 Spalten), ohne Unterschriften */
+  #einblicke .mosaik { --k-h: clamp(200px, calc((var(--ly-fit) - 210px) / 2), 380px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: var(--k-h); gap: var(--gutter); }
+  #einblicke .mosaik > .frame { margin: 0; min-height: 0; }
+  #einblicke .mosaik > .mosaik__a { grid-column: span 5; }
+  #einblicke .mosaik > .mosaik__b { grid-column: span 7; }
+  @media (max-width: 1023px) { #einblicke .mosaik { --k-h: 30vw; } }
+  @media (max-width: 639px) {
+    #einblicke .mosaik { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+    #einblicke .mosaik > .frame { grid-column: auto; aspect-ratio: 4 / 3; }
+  }
+  /* Tablet: die Folgenkarten bleiben nebeneinander (Biene/Hund zu zweit, die drei anderen zu dritt) */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    #folgen .card.span-6 .panel { --p-h: 52vh; }
+    #folgen .card.span-4 .panel { --p-h: 42vh; }
+    #folgen .grid > .card.span-4 { grid-column: auto / span 4; }
+    #folgen .grid > .card.span-6 { grid-column: auto / span 6; }
+  }
   #kanal .kanal__bild { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(680px, var(--ly-fit)); }
   #kanal .kanal__bild > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 1023px) { #kanal .kanal__bild { height: auto; aspect-ratio: 1 / 1; margin-top: var(--s-7); } }
@@ -83,8 +100,13 @@
             <div class="menu-col span-4">
               <p class="t-label">The questions</p>
               <a href="#folgen">The bee<span>How is honey made?</span></a>
+              <a href="#folgen">The dog<span>How does it sense the world?</span></a>
               <a href="#folgen">The mole<span>How does it live below ground?</span></a>
-              <a href="#folgen">The owl<span>Why can't you hear it?</span></a>
+            </div>
+            <div class="menu-col span-4 start-5">
+              <p class="t-label" aria-hidden="true" style="visibility:hidden">&nbsp;</p>
+              <a href="#folgen">The fox<span>How does it find food?</span></a>
+              <a href="#folgen">The hedgehog<span>How do the spines protect it?</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#tag">
               <div class="panel"><img class="frame__img" src="../img/landschaft-sommer-800.jpg" loading="lazy" alt="A summer meadow with a big tree" data-source="client" data-subject="Kanal-Landschaft Sommer"></div>
@@ -119,27 +141,51 @@
     </div></div>
   </section>
 
-  <section class="section" id="folgen" style="--hm: 2" aria-labelledby="folgen-h">
+  <section class="section" id="folgen" style="--h: 2" aria-labelledby="folgen-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="folgen-h">Questions children really ask. <span class="muted">Each episode answers one, with an animal at its centre.</span></h2>
       </div>
       <div class="grid">
-        <article class="card card--row card--open span-4">
+        <article class="card card--row card--open karte--breit span-6">
           <h3>Bee video</h3>
           <p>How is honey made?</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A fluffy bee with big eyes and see-through wings" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
+          <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 620px" alt="A fluffy bee with big eyes and see-through wings" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
+        </article>
+        <article class="card card--row card--open karte--breit span-6">
+          <h3>Dog video</h3>
+          <p>How does a dog sense the world?</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-hund-1200.jpg" srcset="../img/tier-hund-600.jpg 600w, ../img/tier-hund-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 620px" alt="A beagle with floppy ears and friendly eyes" loading="lazy" data-source="client" data-subject="Figur Hund"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Mole video</h3>
           <p>How does a mole live underground?</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1200.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A mole with black fur and pink digging hands" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
+          <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1152.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1152.jpg 1152w" sizes="(max-width: 1023px) 100vw, 410px" alt="A mole with black fur and pink digging hands" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
         </article>
         <article class="card card--row card--open span-4">
-          <h3>Owl video</h3>
-          <p>Why can't you hear an owl coming?</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-eule-1024.jpg" srcset="../img/tier-eule-600.jpg 600w, ../img/tier-eule-1024.jpg 1024w" sizes="(max-width: 1023px) 100vw, 410px" alt="A barn owl with a pale, heart-shaped face" loading="lazy" data-source="client" data-subject="Figur Eule"></div>
+          <h3>Fox video</h3>
+          <p>How does a fox find its food?</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-fuchs-1152.jpg" srcset="../img/tier-fuchs-600.jpg 600w, ../img/tier-fuchs-1152.jpg 1152w" sizes="(max-width: 1023px) 100vw, 410px" alt="A fox with russet fur and big ears" loading="lazy" data-source="client" data-subject="Figur Fuchs"></div>
         </article>
+        <article class="card card--row card--open span-4">
+          <h3>Hedgehog video</h3>
+          <p>How do a hedgehog's spines protect it?</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-igel-1152.jpg" srcset="../img/tier-igel-600.jpg 600w, ../img/tier-igel-1152.jpg 1152w" sizes="(max-width: 1023px) 100vw, 410px" alt="A hedgehog with a brown face and pale spines" loading="lazy" data-source="client" data-subject="Figur Igel"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="einblicke" style="--hm: 2" aria-labelledby="einblicke-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="einblicke-h">Scenes from our animal videos</h2>
+      </div>
+      <div class="mosaik">
+        <figure class="frame frame--photo m-zoom mosaik__a"><img class="frame__img" src="../img/szene-fuchs-abend-1376.jpg" srcset="../img/szene-fuchs-abend-700.jpg 700w, ../img/szene-fuchs-abend-1376.jpg 1376w" sizes="(max-width: 639px) 100vw, 42vw" alt="A fox in the snow, the sun setting behind it and big flakes falling" loading="lazy" data-source="client" data-subject="Szene Fuchs"></figure>
+        <figure class="frame frame--photo m-zoom mosaik__b"><img class="frame__img" src="../img/szene-igel-nacht-1376.jpg" srcset="../img/szene-igel-nacht-700.jpg 700w, ../img/szene-igel-nacht-1376.jpg 1376w" sizes="(max-width: 639px) 100vw, 58vw" alt="A hedgehog sniffs a wet leaf in the moss at night" loading="lazy" data-source="client" data-subject="Szene Igel Nacht" style="object-position: 50% 55%"></figure>
+        <figure class="frame frame--photo m-zoom mosaik__a"><img class="frame__img" src="../img/szene-biene-honig-1376.jpg" srcset="../img/szene-biene-honig-700.jpg 700w, ../img/szene-biene-honig-1376.jpg 1376w" sizes="(max-width: 639px) 100vw, 42vw" alt="A jar of honey on a wooden board, next to a beehive under a tree" loading="lazy" data-source="client" data-subject="Szene Biene Honig"></figure>
+        <figure class="frame frame--photo m-zoom mosaik__b"><img class="frame__img" src="../img/szene-maulwurf-gang-1344.jpg" srcset="../img/szene-maulwurf-gang-700.jpg 700w, ../img/szene-maulwurf-gang-1344.jpg 1344w" sizes="(max-width: 639px) 100vw, 58vw" alt="A mole sits in its tunnel and looks straight ahead" loading="lazy" data-source="client" data-subject="Szene Maulwurf Gang" style="object-position: 50% 42%"></figure>
       </div>
     </div>
   </section>

@@ -47,8 +47,25 @@
 <link rel="modulepreload" href="../assets/moments/pinned-chapters/moment.js">
 <link rel="modulepreload" href="../assets/moments/word-highlight/moment.js">
 <style>
-  #folgen .panel { --p-h: 390px; }
-  @media (max-width: 639px) { #folgen .panel { --p-h: 190px; } }
+  #folgen .panel { --p-h: 520px; }
+  @media (max-width: 639px) { #folgen .panel { --p-h: 150px; } }
+  /* Einblicke: vier Bilder in zwei Reihen (5 + 7, 5 + 7 von 12 Spalten), ohne Unterschriften */
+  #einblicke .mosaik { --k-h: clamp(200px, calc((var(--ly-fit) - 210px) / 2), 380px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: var(--k-h); gap: var(--gutter); }
+  #einblicke .mosaik > .frame { margin: 0; min-height: 0; }
+  #einblicke .mosaik > .mosaik__a { grid-column: span 5; }
+  #einblicke .mosaik > .mosaik__b { grid-column: span 7; }
+  @media (max-width: 1023px) { #einblicke .mosaik { --k-h: 30vw; } }
+  @media (max-width: 639px) {
+    #einblicke .mosaik { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+    #einblicke .mosaik > .frame { grid-column: auto; aspect-ratio: 4 / 3; }
+  }
+  /* Tablet: die Folgenkarten bleiben nebeneinander (Biene/Hund zu zweit, die drei anderen zu dritt) */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    #folgen .card.span-6 .panel { --p-h: 52vh; }
+    #folgen .card.span-4 .panel { --p-h: 42vh; }
+    #folgen .grid > .card.span-4 { grid-column: auto / span 4; }
+    #folgen .grid > .card.span-6 { grid-column: auto / span 6; }
+  }
   #kanal .kanal__bild { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(680px, var(--ly-fit)); }
   #kanal .kanal__bild > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 1023px) { #kanal .kanal__bild { height: auto; aspect-ratio: 1 / 1; margin-top: var(--s-7); } }
@@ -83,8 +100,13 @@
             <div class="menu-col span-4">
               <p class="t-label">Die Fragen</p>
               <a href="#folgen">Die Biene<span>Wie entsteht Honig?</span></a>
+              <a href="#folgen">Der Hund<span>Wie nimmt er die Welt wahr?</span></a>
               <a href="#folgen">Der Maulwurf<span>Wie lebt er unter der Erde?</span></a>
-              <a href="#folgen">Die Eule<span>Warum hört man sie nicht?</span></a>
+            </div>
+            <div class="menu-col span-4 start-5">
+              <p class="t-label" aria-hidden="true" style="visibility:hidden">&nbsp;</p>
+              <a href="#folgen">Der Fuchs<span>Wie findet er sein Futter?</span></a>
+              <a href="#folgen">Der Igel<span>Wie schützen ihn die Stacheln?</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#tag">
               <div class="panel"><img class="frame__img" src="../img/landschaft-sommer-800.jpg" loading="lazy" alt="Eine Sommerwiese mit einem großen Baum" data-source="client" data-subject="Kanal-Landschaft Sommer"></div>
@@ -119,27 +141,51 @@
     </div></div>
   </section>
 
-  <section class="section" id="folgen" style="--hm: 2" aria-labelledby="folgen-h">
+  <section class="section" id="folgen" style="--h: 2" aria-labelledby="folgen-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="folgen-h">Fragen, die Kinder wirklich stellen. <span class="muted">Jede Folge beantwortet eine, mit einem Tier im Mittelpunkt.</span></h2>
       </div>
       <div class="grid">
-        <article class="card card--row card--open span-4">
+        <article class="card card--row card--open karte--breit span-6">
           <h3>Folge mit der Biene</h3>
           <p>Wie entsteht eigentlich Honig?</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Eine flauschige Biene mit großen Augen und durchsichtigen Flügeln" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
+          <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 620px" alt="Eine flauschige Biene mit großen Augen und durchsichtigen Flügeln" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
+        </article>
+        <article class="card card--row card--open karte--breit span-6">
+          <h3>Folge mit dem Hund</h3>
+          <p>Wie nimmt ein Hund die Welt wahr?</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-hund-1200.jpg" srcset="../img/tier-hund-600.jpg 600w, ../img/tier-hund-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 620px" alt="Ein Beagle mit Schlappohren und freundlichen Augen" loading="lazy" data-source="client" data-subject="Figur Hund"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Folge mit dem Maulwurf</h3>
           <p>Wie lebt ein Maulwurf unter der Erde?</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1200.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Maulwurf mit schwarzem Fell und rosa Grabhänden" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
+          <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1152.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1152.jpg 1152w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Maulwurf mit schwarzem Fell und rosa Grabhänden" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
         </article>
         <article class="card card--row card--open span-4">
-          <h3>Folge mit der Eule</h3>
-          <p>Warum hört man eine Eule nicht kommen?</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-eule-1024.jpg" srcset="../img/tier-eule-600.jpg 600w, ../img/tier-eule-1024.jpg 1024w" sizes="(max-width: 1023px) 100vw, 410px" alt="Eine Schleiereule mit hellem, herzförmigem Gesicht" loading="lazy" data-source="client" data-subject="Figur Eule"></div>
+          <h3>Folge mit dem Fuchs</h3>
+          <p>Wie findet ein Fuchs sein Futter?</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-fuchs-1152.jpg" srcset="../img/tier-fuchs-600.jpg 600w, ../img/tier-fuchs-1152.jpg 1152w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Fuchs mit rotbraunem Fell und großen Ohren" loading="lazy" data-source="client" data-subject="Figur Fuchs"></div>
         </article>
+        <article class="card card--row card--open span-4">
+          <h3>Folge mit dem Igel</h3>
+          <p>Wie schützen die Stacheln einen Igel?</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-igel-1152.jpg" srcset="../img/tier-igel-600.jpg 600w, ../img/tier-igel-1152.jpg 1152w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Igel mit braunem Gesicht und hellen Stacheln" loading="lazy" data-source="client" data-subject="Figur Igel"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="einblicke" style="--hm: 2" aria-labelledby="einblicke-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="einblicke-h">Bilder aus den Folgen</h2>
+      </div>
+      <div class="mosaik">
+        <figure class="frame frame--photo m-zoom mosaik__a"><img class="frame__img" src="../img/szene-fuchs-abend-1376.jpg" srcset="../img/szene-fuchs-abend-700.jpg 700w, ../img/szene-fuchs-abend-1376.jpg 1376w" sizes="(max-width: 639px) 100vw, 42vw" alt="Ein Fuchs im Schnee, hinter ihm geht die Sonne unter und dicke Flocken fallen" loading="lazy" data-source="client" data-subject="Szene Fuchs"></figure>
+        <figure class="frame frame--photo m-zoom mosaik__b"><img class="frame__img" src="../img/szene-igel-nacht-1376.jpg" srcset="../img/szene-igel-nacht-700.jpg 700w, ../img/szene-igel-nacht-1376.jpg 1376w" sizes="(max-width: 639px) 100vw, 58vw" alt="Ein Igel schnuppert nachts im Moos an einem nassen Laubblatt" loading="lazy" data-source="client" data-subject="Szene Igel Nacht" style="object-position: 50% 55%"></figure>
+        <figure class="frame frame--photo m-zoom mosaik__a"><img class="frame__img" src="../img/szene-biene-honig-1376.jpg" srcset="../img/szene-biene-honig-700.jpg 700w, ../img/szene-biene-honig-1376.jpg 1376w" sizes="(max-width: 639px) 100vw, 42vw" alt="Ein Glas Honig auf einem Holzbrett, daneben ein Bienenstock unter einem Baum" loading="lazy" data-source="client" data-subject="Szene Biene Honig"></figure>
+        <figure class="frame frame--photo m-zoom mosaik__b"><img class="frame__img" src="../img/szene-maulwurf-gang-1344.jpg" srcset="../img/szene-maulwurf-gang-700.jpg 700w, ../img/szene-maulwurf-gang-1344.jpg 1344w" sizes="(max-width: 639px) 100vw, 58vw" alt="Ein Maulwurf sitzt in seinem Erdgang und schaut nach vorn" loading="lazy" data-source="client" data-subject="Szene Maulwurf Gang" style="object-position: 50% 42%"></figure>
       </div>
     </div>
   </section>
