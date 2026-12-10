@@ -52,6 +52,7 @@
 <style>
 .nav__logo img { display: block; height: 28px; width: auto; }
 @media (max-width: 420px) { .nav__logo img { height: 22px; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .nav__logo img { height: 22px; } .nav__bar { gap: var(--s-4); } .nav__actions { gap: var(--s-2); } .nav__actions .btn { padding-inline: var(--s-3); } }
 .nav__link[aria-current="page"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
 .recht { padding-block: calc(var(--nav) + clamp(32px, 6vw, 72px)) clamp(56px, 9vw, 120px); }
 .recht .recht__text { max-width: 44rem; }
@@ -70,7 +71,7 @@
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
     <a class="nav__logo" href="index.html"><img src="../img/logo-de.png" alt="Ein Tag im Leben der Tiere" width="252" height="28"></a>
     <nav class="nav__links" aria-label="Hauptmenü">
-      <div class="nav__item"><a class="nav__link" href="index.html#konzept">Konzept</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#eltern">Für Eltern</a></div>
       <div class="nav__item">
         <a class="nav__link" href="index.html#folgen">Folgen <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
@@ -78,13 +79,13 @@
             <div class="menu-col span-4">
               <p class="t-label">Die Fragen</p>
               <a href="biene/">Die Biene<span>Wie entsteht Honig?</span></a>
-              <a href="index.html#bald">Der Hund<span>Wie nimmt er die Welt wahr?</span></a>
+              <a href="index.html#folgen">Der Hund<span>Wie nimmt er die Welt wahr?</span></a>
               <a href="maulwurf/">Der Maulwurf<span>Wie lebt er unter der Erde?</span></a>
             </div>
             <div class="menu-col span-4 start-5">
               <p class="t-label" aria-hidden="true" style="visibility:hidden">&nbsp;</p>
               <a href="fuchs/">Der Fuchs<span>Wie findet er sein Futter?</span></a>
-              <a href="index.html#bald">Der Igel<span>Wie schützen ihn die Stacheln?</span></a>
+              <a href="index.html#folgen">Der Igel<span>Wie schützen ihn die Stacheln?</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="index.html#tag">
               <div class="panel"><img class="frame__img" src="../img/landschaft-sommer-800.jpg" loading="lazy" alt="Eine Sommerwiese mit einem großen Baum" data-source="client" data-subject="Kanal-Landschaft Sommer"></div>
@@ -95,6 +96,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="index.html#tag">Ein Tag</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#pruefung">Fakten</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#kanal">Kanal</a></div>
     </nav>
     <div class="nav__actions">
