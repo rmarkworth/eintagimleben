@@ -96,6 +96,9 @@
   .card--link:has(h3 a:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
   @media (max-width: 767px) { #folgen .card--link { grid-template-areas: "bild titel" "bild link"; } }
   /* Aussage als Bildband mit dunklem Verlauf */
+  /* Schlusswort im Footer: Zeilenhoehe so, dass die Unterlaenge des g nicht abgeschnitten wird (Kit: .86 mit overflow: clip) */
+  .close__word { line-height: 1.2; margin-bottom: -.16em; }
+  @media (min-width: 1024px) and (max-width: 1199px) { .nav__logo img { height: 22px; } .nav__bar { gap: var(--s-4); } .nav__actions { gap: var(--s-2); } .nav__actions .btn { padding-inline: var(--s-3); } }
   #aussage { position: relative; isolation: isolate; color: #fff; --ink: #fff; --bg: #17130d; --accent: #fff; }
   #aussage::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,11,7,.86) 0%, rgba(14,11,7,.7) 48%, rgba(14,11,7,.45) 100%); }
   #aussage > .wrap { position: relative; z-index: 2; }
