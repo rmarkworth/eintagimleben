@@ -169,6 +169,23 @@
   .tafel::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(14,11,7,.9); }
   @media (max-width: 767px) { main > section.tafel > picture.layer { bottom: auto; height: 100lvh; } .tafel::before { bottom: auto; height: 100lvh; } }
   .tafel > .wrap { position: relative; z-index: 2; }
+  .tafel--bild::before { content: none; }
+  .tafel__bild { margin: var(--s-5) 0 0; aspect-ratio: 16 / 9; }
+  @media (max-width: 767px) {   /* Handy: Bild randlos und hochformatiger, Kacheln wachsen mit ihrem Inhalt (kein Ueberlappen) */
+    html body main > section.tafel--bild > .wrap > .tafel__liste.fill { flex: 0 0 auto; }
+    .tafel--bild { padding-top: 72px; padding-bottom: 40px; }
+    .tafel--bild .tafel__liste { row-gap: var(--s-3); margin-top: var(--s-3); }
+    .tafel--bild .tafel__liste p:not(.fact__src) { font-size: clamp(16px, 4.7vw, 21px); line-height: 1.2; }
+    .tafel__bild { width: 100vw; margin: var(--s-4) 0 0 calc(50% - 50vw); aspect-ratio: 10 / 11; border-radius: 0; }
+    .tafel__bild .frame__img { object-position: 84% 50%; }
+  }
+  @media (min-width: 768px) {
+    .tafel--bild .tafel__liste { margin-top: 88px; row-gap: 88px; }
+    .tafel--bild .tafel__liste p:not(.fact__src) { font-size: clamp(22px, 2.35vw, 38px); }
+  }
+  /* Fuchs: Streifenbild ganz zeigen, auf Schwarz (Nutzer 2026-12-12) */
+  .frame--schwarz { background: #000; }
+  .frame--schwarz .frame__img { object-fit: contain; }
   @media (min-width: 768px) { .tafel > .wrap { padding-top: 56px; } }
   .tafel :is(h2, p) { color: #fff; }
   .tafel__liste { list-style: none; margin: var(--s-5) 0 0; padding: 0; row-gap: var(--s-5); align-content: space-around; counter-reset: tafel; }
@@ -298,10 +315,10 @@
     </div>
   </section>
 
-  <section class="section grow tafel" id="tafel" aria-labelledby="tafel-h" style="--hm:2">
-    <picture class="layer" aria-hidden="true"><img src="../../img/folge-fuchs-faq-1376.jpg" alt="" loading="lazy" data-source="client" data-subject="Szene Fuchs Mond"></picture>
+  <section class="section grow tafel tafel--bild" id="tafel" aria-labelledby="tafel-h" style="--h:2;--hm:2">
     <div class="wrap">
       <div class="section-head"><h2 id="tafel-h">Das Erstaunlichste über den Fuchs</h2></div>
+      <figure class="frame tafel__bild m-zoom"><img class="frame__img" src="../../img/folge-fuchs-faq-1376.jpg" srcset="../../img/folge-fuchs-faq-700.jpg 700w, ../../img/folge-fuchs-faq-1376.jpg 1376w" sizes="(max-width: 767px) 215vw, (max-width: 1023px) 100vw, 1296px" alt="Ein Fuchs steht nachts im Schnee vor dem Vollmond" loading="lazy" data-source="client" data-subject="Szene Fuchs Mond"></figure>
       <ol class="tafel__liste grid fill">
         <li class="span-4"><p>Der Fuchs hört Mäuse unter dem Schnee und springt zu, ohne sie zu sehen.</p><p class="fact__src">Quellen: <a href="#q1" aria-label="Quelle 1">1</a><span class="sep">, </span><a href="#q2" aria-label="Quelle 2">2</a><span class="sep">, </span><a href="#q3" aria-label="Quelle 3">3</a></p></li>
         <li class="span-4"><p>Seine großen Ohren kann er in fast alle Richtungen drehen.</p><p class="fact__src">Quellen: <a href="#q2" aria-label="Quelle 2">2</a><span class="sep">, </span><a href="#q4" aria-label="Quelle 4">4</a><span class="sep">, </span><a href="#q5" aria-label="Quelle 5">5</a></p></li>
@@ -335,7 +352,7 @@
     <div class="wrap">
       <div class="section-head"><h2 id="t-tagesablauf-h">Wann der Fuchs unterwegs ist und wo er ruht</h2></div>
       <div class="grid"><div class="span-6"><p class="einstieg">Der Rotfuchs ist vor allem in der Dämmerung und nachts unterwegs. Tagsüber ruht er an geschützten Stellen, die er oft wechselt. Hat er im Frühjahr Junge im Bau, sieht man ihn aber auch am Tag jagen.</p><p class="fact__src">Quellen: <a href="#q4" aria-label="Quelle 4">4</a><span class="sep">, </span><a href="#q5" aria-label="Quelle 5">5</a><span class="sep">, </span><a href="#q7" aria-label="Quelle 7">7</a><span class="sep">, </span><a href="#q10" aria-label="Quelle 10">10</a><span class="sep">, </span><a href="#q12" aria-label="Quelle 12">12</a></p></div><div class="span-6"></div></div>
-      <figure class="frame strip m-zoom"><img class="frame__img" src="../../img/folge-fuchs-c-1376.jpg" srcset="../../img/folge-fuchs-c-700.jpg 700w, ../../img/folge-fuchs-c-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 1296px" alt="Ein Fuchs senkt nachts im Schnee die Nase zum Boden, im Hintergrund der Mond" loading="lazy" data-source="client" data-subject="Szene Fuchs Nase"></figure>
+      <figure class="frame strip m-zoom frame--schwarz"><img class="frame__img" src="../../img/folge-fuchs-c-1376.jpg" srcset="../../img/folge-fuchs-c-700.jpg 700w, ../../img/folge-fuchs-c-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 1296px" alt="Ein Fuchs senkt nachts im Schnee die Nase zum Boden, im Hintergrund der Mond" loading="lazy" data-source="client" data-subject="Szene Fuchs Nase"></figure>
       <div class="grid facts">
         <div class="span-6">
           <details class="fact" open><summary><span>Dämmerung und Nacht</span></summary><p>Seine Zeit beginnt mit der Dämmerung, und die Nacht hindurch ist er unterwegs. Dazu passt, dass er auch bei wenig Licht gut sieht.</p><p class="fact__src">Quellen: <a href="#q4" aria-label="Quelle 4">4</a><span class="sep">, </span><a href="#q5" aria-label="Quelle 5">5</a><span class="sep">, </span><a href="#q7" aria-label="Quelle 7">7</a><span class="sep">, </span><a href="#q10" aria-label="Quelle 10">10</a><span class="sep">, </span><a href="#q12" aria-label="Quelle 12">12</a></p></details>
@@ -433,7 +450,7 @@
         <details><summary>Sollte man Füchse füttern?</summary><p>Besser nicht. Gefütterte Füchse können ihre Scheu vor Menschen verlieren; ohne Futter vom Menschen bleiben sie vorsichtig.</p><p class="faq__fuss"><a class="mehr" href="#t-zusammenleben">Mehr dazu</a><span class="fact__src">Quellen: <a href="#q7" aria-label="Quelle 7">7</a><span class="sep">, </span><a href="#q13" aria-label="Quelle 13">13</a></span></p></details>
         <details><summary>Wie groß und wie schwer wird ein Fuchs?</summary><p>An den Schultern ist er etwa 40 cm hoch, manche bis zu 50 cm. Erwachsene wiegen meist etwa 5 bis 7 kg; das hängt auch von Region, Geschlecht und Jahreszeit ab.</p><p class="faq__fuss"><a class="mehr" href="#t-koerper">Mehr dazu</a><span class="fact__src">Quellen: <a href="#q2" aria-label="Quelle 2">2</a><span class="sep">, </span><a href="#q4" aria-label="Quelle 4">4</a><span class="sep">, </span><a href="#q5" aria-label="Quelle 5">5</a><span class="sep">, </span><a href="#q10" aria-label="Quelle 10">10</a></span></p></details>
       </div>
-      <figure class="span-6 frame m-zoom"><img class="frame__img" src="../../img/folge-fuchs-faq-1376.jpg" srcset="../../img/folge-fuchs-faq-700.jpg 700w, ../../img/folge-fuchs-faq-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 640px" alt="Ein Fuchs steht nachts im Schnee vor dem Vollmond" loading="lazy" data-source="client" data-subject="Szene Fuchs Mond"></figure>
+      <figure class="span-6 frame m-zoom"><img class="frame__img" src="../../img/folge-fuchs-g-1376.jpg" srcset="../../img/folge-fuchs-g-700.jpg 700w, ../../img/folge-fuchs-g-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 640px" alt="Ein Fuchs steht nachts im Schnee neben Gräsern unter dem Mond" loading="lazy" data-source="client" data-subject="Szene Fuchs Gräser"></figure>
     </div>
   </section>
 

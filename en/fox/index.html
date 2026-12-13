@@ -169,6 +169,23 @@
   .tafel::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(14,11,7,.9); }
   @media (max-width: 767px) { main > section.tafel > picture.layer { bottom: auto; height: 100lvh; } .tafel::before { bottom: auto; height: 100lvh; } }
   .tafel > .wrap { position: relative; z-index: 2; }
+  .tafel--bild::before { content: none; }
+  .tafel__bild { margin: var(--s-5) 0 0; aspect-ratio: 16 / 9; }
+  @media (max-width: 767px) {   /* Handy: Bild randlos und hochformatiger, Kacheln wachsen mit ihrem Inhalt (kein Ueberlappen) */
+    html body main > section.tafel--bild > .wrap > .tafel__liste.fill { flex: 0 0 auto; }
+    .tafel--bild { padding-top: 72px; padding-bottom: 40px; }
+    .tafel--bild .tafel__liste { row-gap: var(--s-3); margin-top: var(--s-3); }
+    .tafel--bild .tafel__liste p:not(.fact__src) { font-size: clamp(16px, 4.7vw, 21px); line-height: 1.2; }
+    .tafel__bild { width: 100vw; margin: var(--s-4) 0 0 calc(50% - 50vw); aspect-ratio: 10 / 11; border-radius: 0; }
+    .tafel__bild .frame__img { object-position: 84% 50%; }
+  }
+  @media (min-width: 768px) {
+    .tafel--bild .tafel__liste { margin-top: 88px; row-gap: 88px; }
+    .tafel--bild .tafel__liste p:not(.fact__src) { font-size: clamp(22px, 2.35vw, 38px); }
+  }
+  /* Fuchs: Streifenbild ganz zeigen, auf Schwarz (Nutzer 2026-12-12) */
+  .frame--schwarz { background: #000; }
+  .frame--schwarz .frame__img { object-fit: contain; }
   @media (min-width: 768px) { .tafel > .wrap { padding-top: 56px; } }
   .tafel :is(h2, p) { color: #fff; }
   .tafel__liste { list-style: none; margin: var(--s-5) 0 0; padding: 0; row-gap: var(--s-5); align-content: space-around; counter-reset: tafel; }
@@ -298,10 +315,10 @@
     </div>
   </section>
 
-  <section class="section grow tafel" id="tafel" aria-labelledby="tafel-h" style="--hm:2">
-    <picture class="layer" aria-hidden="true"><img src="../../img/folge-fuchs-faq-1376.jpg" alt="" loading="lazy" data-source="client" data-subject="Szene Fuchs Mond"></picture>
+  <section class="section grow tafel tafel--bild" id="tafel" aria-labelledby="tafel-h" style="--h:2;--hm:2">
     <div class="wrap">
       <div class="section-head"><h2 id="tafel-h">The most amazing things about the fox</h2></div>
+      <figure class="frame tafel__bild m-zoom"><img class="frame__img" src="../../img/folge-fuchs-faq-1376.jpg" srcset="../../img/folge-fuchs-faq-700.jpg 700w, ../../img/folge-fuchs-faq-1376.jpg 1376w" sizes="(max-width: 767px) 215vw, (max-width: 1023px) 100vw, 1296px" alt="A fox stands in the snow at night in front of the full moon" loading="lazy" data-source="client" data-subject="Szene Fuchs Mond"></figure>
       <ol class="tafel__liste grid fill">
         <li class="span-4"><p>The fox hears mice under the snow and pounces without seeing them.</p><p class="fact__src">Sources: <a href="#q1" aria-label="Source 1">1</a><span class="sep">, </span><a href="#q2" aria-label="Source 2">2</a><span class="sep">, </span><a href="#q3" aria-label="Source 3">3</a></p></li>
         <li class="span-4"><p>It can turn its large ears in almost every direction.</p><p class="fact__src">Sources: <a href="#q2" aria-label="Source 2">2</a><span class="sep">, </span><a href="#q4" aria-label="Source 4">4</a><span class="sep">, </span><a href="#q5" aria-label="Source 5">5</a></p></li>
@@ -335,7 +352,7 @@
     <div class="wrap">
       <div class="section-head"><h2 id="t-tagesablauf-h">When the fox is out and about, and where it rests</h2></div>
       <div class="grid"><div class="span-6"><p class="einstieg">The red fox is out mainly at dusk and at night. By day it rests in sheltered spots that it often changes. With cubs in the den in spring, though, you can see it hunting by day as well.</p><p class="fact__src">Sources: <a href="#q4" aria-label="Source 4">4</a><span class="sep">, </span><a href="#q5" aria-label="Source 5">5</a><span class="sep">, </span><a href="#q7" aria-label="Source 7">7</a><span class="sep">, </span><a href="#q10" aria-label="Source 10">10</a><span class="sep">, </span><a href="#q12" aria-label="Source 12">12</a></p></div><div class="span-6"></div></div>
-      <figure class="frame strip m-zoom"><img class="frame__img" src="../../img/folge-fuchs-c-1376.jpg" srcset="../../img/folge-fuchs-c-700.jpg 700w, ../../img/folge-fuchs-c-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 1296px" alt="A fox lowers its nose to the ground in the snow at night, the moon behind it" loading="lazy" data-source="client" data-subject="Szene Fuchs Nase"></figure>
+      <figure class="frame strip m-zoom frame--schwarz"><img class="frame__img" src="../../img/folge-fuchs-c-1376.jpg" srcset="../../img/folge-fuchs-c-700.jpg 700w, ../../img/folge-fuchs-c-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 1296px" alt="A fox lowers its nose to the ground in the snow at night, the moon behind it" loading="lazy" data-source="client" data-subject="Szene Fuchs Nase"></figure>
       <div class="grid facts">
         <div class="span-6">
           <details class="fact" open><summary><span>Dusk and night</span></summary><p>Its time begins at dusk, and it is out and about through the night. That fits with how well it sees in low light.</p><p class="fact__src">Sources: <a href="#q4" aria-label="Source 4">4</a><span class="sep">, </span><a href="#q5" aria-label="Source 5">5</a><span class="sep">, </span><a href="#q7" aria-label="Source 7">7</a><span class="sep">, </span><a href="#q10" aria-label="Source 10">10</a><span class="sep">, </span><a href="#q12" aria-label="Source 12">12</a></p></details>
@@ -433,7 +450,7 @@
         <details><summary>Should you feed foxes?</summary><p>Better not. Foxes that are fed can lose their shyness of people; without food from people they stay wary.</p><p class="faq__fuss"><a class="mehr" href="#t-zusammenleben">Read more</a><span class="fact__src">Sources: <a href="#q7" aria-label="Source 7">7</a><span class="sep">, </span><a href="#q13" aria-label="Source 13">13</a></span></p></details>
         <details><summary>How big and how heavy does a fox get?</summary><p>It stands about 40 cm at the shoulder, some up to 50 cm. Adults usually weigh about 5 to 7 kg, depending on region, sex and season.</p><p class="faq__fuss"><a class="mehr" href="#t-koerper">Read more</a><span class="fact__src">Sources: <a href="#q2" aria-label="Source 2">2</a><span class="sep">, </span><a href="#q4" aria-label="Source 4">4</a><span class="sep">, </span><a href="#q5" aria-label="Source 5">5</a><span class="sep">, </span><a href="#q10" aria-label="Source 10">10</a></span></p></details>
       </div>
-      <figure class="span-6 frame m-zoom"><img class="frame__img" src="../../img/folge-fuchs-faq-1376.jpg" srcset="../../img/folge-fuchs-faq-700.jpg 700w, ../../img/folge-fuchs-faq-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 640px" alt="A fox stands in the snow at night in front of the full moon" loading="lazy" data-source="client" data-subject="Szene Fuchs Mond"></figure>
+      <figure class="span-6 frame m-zoom"><img class="frame__img" src="../../img/folge-fuchs-g-1376.jpg" srcset="../../img/folge-fuchs-g-700.jpg 700w, ../../img/folge-fuchs-g-1376.jpg 1376w" sizes="(max-width: 1023px) 100vw, 640px" alt="A fox stands in the snow at night next to grasses under the moon" loading="lazy" data-source="client" data-subject="Szene Fuchs Gräser"></figure>
     </div>
   </section>
 
