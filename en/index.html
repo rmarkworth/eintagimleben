@@ -94,7 +94,7 @@
   .card--link h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
   .card--link:hover h3 a, .card--link h3 a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
   .card--link:has(h3 a:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
-  @media (max-width: 767px) { #folgen .card--link { grid-template-areas: "bild titel" "bild link"; } }
+  @media (max-width: 767px) { #folgen .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-3); } #folgen .card--link { grid-column: auto; grid-template-columns: minmax(0, 1fr); grid-template-areas: "bild" "titel"; } #folgen .card--link > p { display: none; } #folgen .card--link h3 { font-size: var(--t-body); } }   /* zehn Karten: zwei Spalten, nur Bild und Frage, fuenf Reihen statt zehn */
   /* Aussage als Bildband mit dunklem Verlauf */
   /* Schlusswort im Footer: Zeilenhoehe so, dass die Unterlaenge des g nicht abgeschnitten wird (Kit: .86 mit overflow: clip) */
   .close__word { line-height: 1.2; margin-bottom: -.16em; }
@@ -115,6 +115,7 @@
   #pruefung .wer h3 { margin: 0 0 var(--s-2); }
   #pruefung .wer .ki { margin: var(--s-3) 0 0; font-size: var(--t-small); color: var(--p-inv-ink); max-width: 56ch; }
   #pruefung .wer h3 { font-size: var(--t-lead); }
+  @media (min-width: 768px) { #folgen .card--link { display: flex; flex-direction: column; } #folgen .card--link .panel { margin-top: auto; flex: 0 0 auto; } }   /* zehn Karten: Bilder einer Reihe stehen auf einer Linie, egal wie viele Zeilen die Frage hat */
   #folgen .bald-h { margin: var(--s-6) 0 var(--s-3); font-size: var(--t-lead); }
   #folgen .bald-h + .grid h4 { margin: 0; font-size: var(--t-body); font-weight: 600; }
   /* Handy: Abschnitte fuellen zwei ganze Bildschirme (Inhalt verteilt sich), Bilder gross */
@@ -218,33 +219,55 @@
         <h2 id="folgen-h">The first animal videos</h2>
       </div>
       <div class="grid">
-        <article class="card card--row card--open card--link span-4">
+        <article class="card card--row card--open card--link span-3">
           <h3><a href="bee/">Honeybee video: How is honey made?</a></h3>
           <p>From nectar to honey, the waggle dance and how a colony gets through winter.</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A fluffy bee with big eyes and see-through wings" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
+          <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 300px" alt="A fluffy bee with big eyes and see-through wings" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
         </article>
-        <article class="card card--row card--open card--link span-4">
+        <article class="card card--row card--open card--link span-3">
+          <h3><a href="dog/">Dog: How Does It Sense the World?</a></h3>
+          <p>Sniffing, seeing colours, reading a wagging tail: how a dog experiences the world.</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-hund-1200.jpg" srcset="../img/tier-hund-600.jpg 600w, ../img/tier-hund-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 300px" alt="A beagle with floppy ears and friendly eyes" loading="lazy" data-source="client" data-subject="Figur Hund"></div>
+        </article>
+        <article class="card card--row card--open card--link span-3">
           <h3><a href="mole/">Mole video: How does it live underground?</a></h3>
           <p>Tunnels, molehills and nest, what it eats and how it gets around without good eyesight.</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1200.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A mole with black fur and pink digging hands" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
+          <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1200.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 300px" alt="A mole with black fur and pink digging hands" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
+        </article>
+        <article class="card card--row card--open card--link span-3">
+          <h3><a href="ant/">Ant: Why Is It So Strong?</a></h3>
+          <p>Why ants are so strong, how they milk aphids and lay scent trails.</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-ameise-1200.jpg" srcset="../img/tier-ameise-600.jpg 600w, ../img/tier-ameise-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 300px" alt="An ant with a dark body, big eyes and long antennae" loading="lazy" data-source="client" data-subject="Figur Ameise"></div>
         </article>
         <article class="card card--row card--open card--link span-4">
           <h3><a href="fox/">Fox video: How does it find food?</a></h3>
           <p>How it hears mice even under the snow, when it is out and about and where it sleeps.</p>
           <div class="panel"><img class="frame__img" src="../img/tier-fuchs-1200.jpg" srcset="../img/tier-fuchs-600.jpg 600w, ../img/tier-fuchs-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A fox with russet fur and big ears" loading="lazy" data-source="client" data-subject="Figur Fuchs"></div>
         </article>
-      </div>
-      <h3 class="bald-h" id="bald-h">Coming soon: dog and hedgehog videos</h3>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h4>Dog: How does it sense the world?</h4>
-          <p>Episode in progress.</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-hund-1200.jpg" srcset="../img/tier-hund-600.jpg 600w, ../img/tier-hund-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 620px" alt="A beagle with floppy ears and friendly eyes" loading="lazy" data-source="client" data-subject="Figur Hund"></div>
+        <article class="card card--row card--open card--link span-4">
+          <h3><a href="hedgehog/">Hedgehog: How Do Spines Protect It?</a></h3>
+          <p>How the spines protect, what a hedgehog eats at night and how it sleeps through winter.</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-igel-1200.jpg" srcset="../img/tier-igel-600.jpg 600w, ../img/tier-igel-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A hedgehog with a brown face and pale spines" loading="lazy" data-source="client" data-subject="Figur Igel"></div>
         </article>
-        <article class="card card--row card--open span-6">
-          <h4>Hedgehog: How do its spines protect it?</h4>
-          <p>Episode in progress.</p>
-          <div class="panel"><img class="frame__img" src="../img/tier-igel-1200.jpg" srcset="../img/tier-igel-600.jpg 600w, ../img/tier-igel-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 620px" alt="A hedgehog with a brown face and pale spines" loading="lazy" data-source="client" data-subject="Figur Igel"></div>
+        <article class="card card--row card--open card--link span-4">
+          <h3><a href="squirrel/">Squirrel: How Does It Survive Winter?</a></h3>
+          <p>Hiding food, climbing head first, resting in the drey: the squirrel in winter.</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-eichhoernchen-1200.jpg" srcset="../img/tier-eichhoernchen-600.jpg 600w, ../img/tier-eichhoernchen-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A red squirrel with russet fur, ear tufts and a bushy tail" loading="lazy" data-source="client" data-subject="Figur Eichhoernchen"></div>
+        </article>
+        <article class="card card--row card--open card--link span-4">
+          <h3><a href="owl/">Barn Owl: Why Is It So Quiet?</a></h3>
+          <p>Why the barn owl flies almost silently and can catch a mouse by ear, even in the dark.</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-eule-1200.jpg" srcset="../img/tier-eule-600.jpg 600w, ../img/tier-eule-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A barn owl with a pale heart-shaped face and golden-brown plumage" loading="lazy" data-source="client" data-subject="Figur Eule"></div>
+        </article>
+        <article class="card card--row card--open card--link span-4">
+          <h3><a href="bat/">Bat: How Does It Find Its Way?</a></h3>
+          <p>How a bat uses calls and echoes to find its way and its prey in the dark.</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-fledermaus-1200.jpg" srcset="../img/tier-fledermaus-600.jpg 600w, ../img/tier-fledermaus-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="A bat with brown fur and folded wings" loading="lazy" data-source="client" data-subject="Figur Fledermaus"></div>
+        </article>
+        <article class="card card--row card--open card--link span-4">
+          <h3><a href="penguin/">Emperor Penguin: Why Does It Waddle?</a></h3>
+          <p>Why the emperor penguin waddles, slides on its belly and is so fast in the water.</p>
+          <div class="panel"><img class="frame__img" src="../img/tier-pinguin-1200.jpg" srcset="../img/tier-pinguin-600.jpg 600w, ../img/tier-pinguin-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="An emperor penguin with a black head and yellow patches on its neck" loading="lazy" data-source="client" data-subject="Figur Pinguin"></div>
         </article>
       </div>
     </div>
