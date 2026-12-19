@@ -111,9 +111,14 @@
     .fact > summary > span { min-width: 0; overflow-wrap: anywhere; }
     .fact__src a, .quelle-nr a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 0; }
     .fact__src .sep { display: none; }
+    .quellen-links-links .fact__src .fl { flex: 0 0 88px; }   /* Etikett = zwei Touch-Felder breit: umgebrochene Nummern stehen unter denen der ersten Zeile */
+    .quellen-links-links .fact__src a { justify-content: flex-start; }   /* Seiten ab 18.12.: Nummern linksbuendig, damit auch ein umgebrochener Link am Seitenrand beginnt (Gate: off-grid) */
+    .quellen-links-links .hero--photo h1 { font-size: 36px; max-width: none; }   /* lange Tierwoerter + Suchfrage: zwei Zeilen statt drei auf dem Handy (Gate hero-fold) */
     .fact__src a:not(:last-of-type)::after { content: ","; display: inline-block; text-decoration: none; margin-left: 1px; }
     .fact__src { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; }
   }
+  @media (max-width: 400px) { .quellen-links-links .hero--photo h1 { font-size: 33px; } }   /* 375 px: lange Titel bleiben zweizeilig */
+  @media (min-width: 1200px) { .quellen-links-links .hero--photo h1 { font-size: 70px; max-width: none; } }   /* englische Fragetitel mit langem Tierwort (36 Zeichen): hoechstens drei Zeilen (Gate hero-lines) */
   /* Farbband eines Themas: flächig in der Tierfarbe */
   .tint { background: var(--band); color: var(--band-ink); --ink: var(--band-ink); --bg: var(--band);
           --muted: color-mix(in oklab, var(--band-ink) 84%, var(--band)); --line: color-mix(in oklab, var(--band-ink) 28%, var(--band)); }
@@ -169,12 +174,31 @@
   .tafel::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(14,11,7,.9); }
   @media (max-width: 767px) { main > section.tafel > picture.layer { bottom: auto; height: 100lvh; } .tafel::before { bottom: auto; height: 100lvh; } }
   .tafel > .wrap { position: relative; z-index: 2; }
+  .tafel--bild::before { content: none; }
+  .tafel__bild { margin: var(--s-5) 0 0; aspect-ratio: 16 / 9; }
+  @media (max-width: 767px) {   /* Handy: Bild randlos und hochformatiger, Kacheln wachsen mit ihrem Inhalt (kein Ueberlappen) */
+    html body main > section.tafel--bild > .wrap > .tafel__liste.fill { flex: 0 0 auto; }
+    .tafel--bild { padding-top: 72px; padding-bottom: 40px; }
+    .tafel--bild .tafel__liste { row-gap: var(--s-3); margin-top: var(--s-3); }
+    .tafel--bild .tafel__liste p:not(.fact__src) { font-size: clamp(16px, 4.7vw, 21px); line-height: 1.2; }
+    .tafel__bild { width: 100vw; margin: var(--s-4) 0 0 calc(50% - 50vw); aspect-ratio: 10 / 11; border-radius: 0; }
+    .tafel__bild .frame__img { object-position: 84% 50%; }
+  }
+  @media (min-width: 768px) {
+    .tafel--bild .tafel__liste { margin-top: 88px; row-gap: 88px; }
+    .tafel--bild .tafel__liste p:not(.fact__src) { font-size: clamp(22px, 2.35vw, 38px); }
+  }
+  /* Fuchs: Streifenbild ganz zeigen, auf Schwarz (Nutzer 2026-12-12) */
+  .frame--schwarz { background: #000; }
+  .frame--schwarz .frame__img { object-fit: contain; }
   @media (min-width: 768px) { .tafel > .wrap { padding-top: 56px; } }
   .tafel :is(h2, p) { color: #fff; }
   .tafel__liste { list-style: none; margin: var(--s-5) 0 0; padding: 0; row-gap: var(--s-5); align-content: space-around; counter-reset: tafel; }
   .tafel__liste > li { counter-increment: tafel; border-top: 3px solid var(--akzent); padding-top: var(--s-3); }
   .tafel__liste > li::before { content: counter(tafel, decimal-leading-zero); display: block; font-size: var(--t-small); font-weight: 700; letter-spacing: .08em; color: var(--akzent); }
   .tafel__liste p:not(.fact__src) { margin: var(--s-2) 0 0; font-size: clamp(20px, 1.75vw, 30px); line-height: 1.32; font-weight: 500; }
+  @media (max-width: 359px) { .quellen-links-links .tafel__liste p:not(.fact__src) { font-size: 15px; line-height: 1.22; } .quellen-links-links .tafel__liste > li { padding-top: var(--s-2); } .quellen-links-links .tafel__liste { row-gap: var(--s-3); } }   /* kleines Handy: laengere Tafeltexte ohne Ueberlauf */
+  @media (min-width: 768px) { .tafel__liste p:not(.fact__src) { font-size: calc(clamp(20px, 1.75vw, 30px) * var(--tfz, 1)); } }   /* --tfz je Folge aus abschluss.json */
   .tafel .fact__src { margin-top: var(--s-2); color: rgba(255,255,255,.86); }
   .tafel .fact__src a { color: rgba(255,255,255,.92); }
   @media (max-width: 767px) { .tafel__liste p:not(.fact__src) { font-size: clamp(18px, 5.7vw, 26px); line-height: 1.3; } .tafel .fact__src { font-size: 13px; margin-top: 0; } .tafel .fact__src a { text-decoration-thickness: 1px; } .tafel__liste { display: flex; flex-direction: column; justify-content: space-between; margin-top: var(--s-4); row-gap: calc(var(--s-3) + var(--fp, 0px)); } }
@@ -231,14 +255,19 @@
           <div class="wrap grid">
             <div class="menu-col span-4">
               <p class="t-label">The questions</p>
-              <a href="../bee/">The bee<span>How is honey made?</span></a>
-              <a href="../#folgen">The dog<span>How does it sense the world?</span></a>
-              <a href="../mole/" aria-current="page">The mole<span>How does it live below ground?</span></a>
+              <a href="../bee/">The honeybee<span>How is honey made?</span></a>
+              <a href="../dog/">The dog<span>How Does It Sense the World?</span></a>
+              <a href="../mole/" aria-current="page">The mole<span>How does it live underground?</span></a>
+              <a href="../ant/">The ant<span>Why Is It So Strong?</span></a>
+              <a href="../fox/">The fox<span>How does it find food?</span></a>
             </div>
             <div class="menu-col span-4 start-5">
               <p class="t-label" aria-hidden="true" style="visibility:hidden">&nbsp;</p>
-              <a href="../fox/">The fox<span>How does it find food?</span></a>
-              <a href="../#folgen">The hedgehog<span>How do the spines protect it?</span></a>
+              <a href="../hedgehog/">The hedgehog<span>How Do Spines Protect It?</span></a>
+              <a href="../squirrel/">The squirrel<span>How Does It Survive Winter?</span></a>
+              <a href="../owl/">The barn owl<span>Why Is It So Quiet?</span></a>
+              <a href="../bat/">The bat<span>How Does It Find Its Way?</span></a>
+              <a href="../penguin/">The emperor penguin<span>Why Does It Waddle?</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="../#tag">
               <div class="panel"><img class="frame__img" src="../../img/landschaft-sommer-800.jpg" loading="lazy" alt="A summer meadow with a big tree" data-source="client" data-subject="Kanal-Landschaft Sommer"></div>
@@ -283,7 +312,7 @@
         <p class="t-lead">In the episode your child sees that the mole lives in a network of tunnels, digs with shovel-like paws, hunts earthworms and finds its way without good eyesight.</p>
         <ul class="rows">
           <li><span class="rows__name">To keep asking</span><div><ul class="rows--fragen"><li>How does a mole find its way without good eyesight?</li><li>What does a mole eat, and how does it get its food?</li></ul></div></li>
-          <li><span class="rows__name">Who it is for</span><p>Made for children aged 5 to 8, about three minutes long, calmly told and always with the same voice.</p></li>
+          <li><span class="rows__name">Who it is for</span><p>Made for children aged 5 to 8, about three minutes long, told in a gentle voice and always with the same voice.</p></li>
           <li><span class="rows__name">How it is checked</span><p>Every statement sits in a fact sheet with a source. What is not backed up does not appear.</p></li>
         </ul>
       </div>

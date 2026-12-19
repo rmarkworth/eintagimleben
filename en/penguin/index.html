@@ -117,6 +117,7 @@
     .fact__src a:not(:last-of-type)::after { content: ","; display: inline-block; text-decoration: none; margin-left: 1px; }
     .fact__src { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; }
   }
+  @media (max-width: 400px) { .quellen-links-links .hero--photo h1 { font-size: 33px; } }   /* 375 px: lange Titel bleiben zweizeilig */
   @media (min-width: 1200px) { .quellen-links-links .hero--photo h1 { font-size: 70px; max-width: none; } }   /* englische Fragetitel mit langem Tierwort (36 Zeichen): hoechstens drei Zeilen (Gate hero-lines) */
   /* Farbband eines Themas: flächig in der Tierfarbe */
   .tint { background: var(--band); color: var(--band-ink); --ink: var(--band-ink); --bg: var(--band);
@@ -254,14 +255,19 @@
           <div class="wrap grid">
             <div class="menu-col span-4">
               <p class="t-label">The questions</p>
-              <a href="../bee/">The bee<span>How is honey made?</span></a>
-              <a href="../#folgen">The dog<span>How does it sense the world?</span></a>
-              <a href="../mole/">The mole<span>How does it live below ground?</span></a>
+              <a href="../bee/">The honeybee<span>How is honey made?</span></a>
+              <a href="../dog/">The dog<span>How Does It Sense the World?</span></a>
+              <a href="../mole/">The mole<span>How does it live underground?</span></a>
+              <a href="../ant/">The ant<span>Why Is It So Strong?</span></a>
+              <a href="../fox/">The fox<span>How does it find food?</span></a>
             </div>
             <div class="menu-col span-4 start-5">
               <p class="t-label" aria-hidden="true" style="visibility:hidden">&nbsp;</p>
-              <a href="../fox/">The fox<span>How does it find food?</span></a>
-              <a href="../#folgen">The hedgehog<span>How do the spines protect it?</span></a>
+              <a href="../hedgehog/">The hedgehog<span>How Do Spines Protect It?</span></a>
+              <a href="../squirrel/">The squirrel<span>How Does It Survive Winter?</span></a>
+              <a href="../owl/">The barn owl<span>Why Is It So Quiet?</span></a>
+              <a href="../bat/">The bat<span>How Does It Find Its Way?</span></a>
+              <a href="../penguin/" aria-current="page">The emperor penguin<span>Why Does It Waddle?</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="../#tag">
               <div class="panel"><img class="frame__img" src="../../img/landschaft-sommer-800.jpg" loading="lazy" alt="A summer meadow with a big tree" data-source="client" data-subject="Kanal-Landschaft Sommer"></div>
