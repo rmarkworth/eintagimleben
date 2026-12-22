@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rmarkworth.github.io/eintagimleben/sitemap.xml
+Sitemap: https://eintagimlebendertiere.de/sitemap.xml
