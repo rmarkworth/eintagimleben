@@ -133,6 +133,28 @@
     #tag { min-height: calc(2 * 100vh); min-height: calc(2 * 100lvh); }
   }
   #tag .mo-pc__step p a { display: inline-block; margin-top: var(--s-2); }
+  .folge { width: 100%; max-width: 54svh; }
+  .folge__bild { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; box-shadow: 0 8px 28px rgb(0 0 0 / .28); }
+  .folge__bild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .folge__badge { position: absolute; left: 8px; bottom: 8px; background: rgb(0 0 0 / .84); color: #fff; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 15px; line-height: 1.5; }
+  .folge__zeile { display: flex; flex-wrap: wrap; column-gap: 24px; margin: 4px 0 0; }
+  .folge__zeile a, .card__video a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  .folge__bald { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 10px; }
+  .folge__bald .btn { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  .card__video { position: relative; z-index: 3; margin: 0; }
+  @media (max-width: 639px) { .folge { max-width: none; } }
+  @media (min-width: 640px) and (max-width: 1023px) { .folge { max-width: 430px; } }
+  /* Handy: Titelbild, Link und Knopf muessen auf den ersten Bildschirm - Einleitungssatz weg, Foto niedriger; das Abo steht unten in der festen Leiste */
+  @media (max-width: 639px) {
+    body .hero.hero--photo:has(.folge) { --photo: 31svh; }
+    .hero:has(.folge) .hero__lead, .folge__zeile a + a, .hero__text > .folge ~ .btn-row .btn--primary { display: none; }
+  }
+  /* niedrige Laptops: das Feld darf nicht unter das Menue rutschen */
+  @media (min-width: 1024px) and (max-height: 860px) { body .hero.hero--photo h1 { font-size: 36px; max-width: none; } .folge { max-width: 46svh; } }
+  @media (min-width: 1280px) and (min-height: 861px) and (max-height: 960px) { body .hero.hero--photo h1 { font-size: 60px; max-width: none; } }
+  @media (min-width: 1024px) and (max-height: 740px) { .hero:has(.folge) .hero__lead { display: none; } }
+  /* halbe Breite neben dem Foto: die Ueberschrift darf nicht im Wort umbrechen und das Feld muss unter dem Menue bleiben */
+  @media (min-width: 1024px) and (max-width: 1279px) { body .hero.hero--photo h1 { font-size: 36px; max-width: none; } }
 /* /inhalt-v2 */
 </style>
 <script type="application/ld+json" id="ld-kanal">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://eintagimlebendertiere.de/#kanal", "name": "Ein Tag im Leben der Tiere", "url": "https://eintagimlebendertiere.de/de/", "founder": {"@type": "Person", "name": "Ronald Markworth", "url": "https://roncartoons.de/"}, "sameAs": ["https://www.youtube.com/@EinTagImLebenDerTiere", "https://www.youtube.com/@ADayInAnAnimalsLife"]}, {"@type": "WebSite", "name": "Tiervideos für Kinder: Ein Tag im Leben der Tiere", "url": "https://eintagimlebendertiere.de/de/", "inLanguage": "de", "publisher": {"@id": "https://eintagimlebendertiere.de/#kanal"}}]}</script>
@@ -195,6 +217,7 @@
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Tiervideos für Kinder</h1>
+        <!--folge--><div class="folge" data-ab="2026-12-28T15:00:00+01:00"><a class="folge__bild" href="https://www.youtube.com/watch?v=dWk1a9nL9A4" aria-label="„Ein Tag im Leben eines Hundes“ auf YouTube ansehen (3:33)"><img src="../img/titel-hund-de-v2.jpg" alt="Titelbild der Folge „Ein Tag im Leben eines Hundes“" width="960" height="540"><span class="folge__badge" aria-hidden="true">▶ 3:33</span></a><p class="folge__zeile"><a href="https://www.youtube.com/watch?v=dWk1a9nL9A4">„Ein Tag im Leben eines Hundes“ auf YouTube ansehen</a></p><template><a class="folge__bild" href="https://www.youtube.com/watch?v=t7RxGMwClAs" aria-label="„Ein Tag im Leben eines Maulwurfs“ auf YouTube ansehen (3:49)"><img src="../img/titel-maulwurf-de-v2.jpg" alt="Titelbild der Folge „Ein Tag im Leben eines Maulwurfs“" width="960" height="540"><span class="folge__badge" aria-hidden="true">▶ 3:49</span></a><p class="folge__zeile"><a href="https://www.youtube.com/watch?v=t7RxGMwClAs">„Ein Tag im Leben eines Maulwurfs“ auf YouTube ansehen</a></p></template></div><!--/folge-->
         <p class="hero__lead">Jede Folge beantwortet eine Kinderfrage, etwa 3 Minuten, für 5- bis 8-Jährige.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://www.youtube.com/@EinTagImLebenDerTiere">Kanal auf YouTube ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#folgen">Zu den Folgen</a></div>
       </div>
@@ -227,51 +250,61 @@
         <article class="card card--row card--open card--link span-3">
           <h3><a href="biene/">Honigbiene: Wie entsteht Honig?</a></h3>
           <p>Vom Nektar zum Honig, der Schwänzeltanz und wie ein Volk den Winter übersteht.</p>
+          <p class="card__video"><a href="https://www.youtube.com/watch?v=FTx_qvbh_ko" aria-label="Ein Tag im Leben einer Honigbiene: Folge auf YouTube ansehen">▶ Folge auf YouTube ansehen (3:30)</a></p>
           <div class="panel"><img class="frame__img" src="../img/tier-biene-1200.jpg" srcset="../img/tier-biene-600.jpg 600w, ../img/tier-biene-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 300px" alt="Eine flauschige Biene mit großen Augen und durchsichtigen Flügeln" loading="lazy" data-source="client" data-subject="Figur Biene"></div>
         </article>
         <article class="card card--row card--open card--link span-3">
           <h3><a href="hund/">Hund: Wie nimmt er die Welt wahr?</a></h3>
           <p>Schnüffeln, Farben sehen, Schwanzwedeln richtig deuten: wie ein Hund die Welt erlebt.</p>
+          <p class="card__video"><a href="https://www.youtube.com/watch?v=dWk1a9nL9A4" aria-label="Ein Tag im Leben eines Hundes: Folge auf YouTube ansehen">▶ Folge auf YouTube ansehen (3:33)</a></p>
           <div class="panel"><img class="frame__img" src="../img/tier-hund-1200.jpg" srcset="../img/tier-hund-600.jpg 600w, ../img/tier-hund-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 300px" alt="Ein Beagle mit Schlappohren und freundlichen Augen" loading="lazy" data-source="client" data-subject="Figur Hund"></div>
         </article>
         <article class="card card--row card--open card--link span-3">
           <h3><a href="maulwurf/">Maulwurf: Wie lebt er unter der Erde?</a></h3>
           <p>Gänge, Hügel und Nest, was er frisst und wie er sich ohne gute Augen zurechtfindet.</p>
+          <div class="card__video" data-ab="2026-12-28T15:00:00+01:00"><template><a href="https://www.youtube.com/watch?v=t7RxGMwClAs" aria-label="Ein Tag im Leben eines Maulwurfs: Folge auf YouTube ansehen">▶ Folge auf YouTube ansehen (3:49)</a></template></div>
           <div class="panel"><img class="frame__img" src="../img/tier-maulwurf-1200.jpg" srcset="../img/tier-maulwurf-600.jpg 600w, ../img/tier-maulwurf-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 300px" alt="Ein Maulwurf mit schwarzem Fell und rosa Grabhänden" loading="lazy" data-source="client" data-subject="Figur Maulwurf"></div>
         </article>
         <article class="card card--row card--open card--link span-3">
           <h3><a href="ameise/">Ameise: Warum ist sie so stark?</a></h3>
           <p>Warum Ameisen so stark sind, wie sie Blattläuse melken und Duftspuren legen.</p>
+          
           <div class="panel"><img class="frame__img" src="../img/tier-ameise-1200.jpg" srcset="../img/tier-ameise-600.jpg 600w, ../img/tier-ameise-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 300px" alt="Eine Ameise mit dunklem Körper, großen Augen und langen Fühlern" loading="lazy" data-source="client" data-subject="Figur Ameise"></div>
         </article>
         <article class="card card--row card--open card--link span-4">
           <h3><a href="fuchs/">Fuchs: Wie findet er sein Futter?</a></h3>
           <p>Wie er Mäuse sogar unter dem Schnee hört, wann er unterwegs ist und wo er schläft.</p>
+          
           <div class="panel"><img class="frame__img" src="../img/tier-fuchs-1200.jpg" srcset="../img/tier-fuchs-600.jpg 600w, ../img/tier-fuchs-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Fuchs mit rotbraunem Fell und großen Ohren" loading="lazy" data-source="client" data-subject="Figur Fuchs"></div>
         </article>
         <article class="card card--row card--open card--link span-4">
           <h3><a href="igel/">Igel: Wie schützen ihn die Stacheln?</a></h3>
           <p>Wie die Stacheln schützen, was ein Igel nachts frisst und wie er den Winter verschläft.</p>
+          
           <div class="panel"><img class="frame__img" src="../img/tier-igel-1200.jpg" srcset="../img/tier-igel-600.jpg 600w, ../img/tier-igel-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Igel mit braunem Gesicht und hellen Stacheln" loading="lazy" data-source="client" data-subject="Figur Igel"></div>
         </article>
         <article class="card card--row card--open card--link span-4">
           <h3><a href="eichhoernchen/">Eichhörnchen: Wie überwintert es?</a></h3>
           <p>Vorräte verstecken, kopfüber klettern, im Kobel ruhen: das Eichhörnchen im Winter.</p>
+          
           <div class="panel"><img class="frame__img" src="../img/tier-eichhoernchen-1200.jpg" srcset="../img/tier-eichhoernchen-600.jpg 600w, ../img/tier-eichhoernchen-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Eichhörnchen mit rotbraunem Fell, Ohrenpinseln und buschigem Schwanz" loading="lazy" data-source="client" data-subject="Figur Eichhoernchen"></div>
         </article>
         <article class="card card--row card--open card--link span-4">
           <h3><a href="eule/">Schleiereule: Warum ist sie so leise?</a></h3>
           <p>Warum die Schleiereule fast lautlos fliegt und eine Maus sogar im Dunkeln nach Gehör fangen kann.</p>
+          
           <div class="panel"><img class="frame__img" src="../img/tier-eule-1200.jpg" srcset="../img/tier-eule-600.jpg 600w, ../img/tier-eule-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Eine Schleiereule mit hellem Herzgesicht und goldbraunem Gefieder" loading="lazy" data-source="client" data-subject="Figur Eule"></div>
         </article>
         <article class="card card--row card--open card--link span-4">
           <h3><a href="fledermaus/">Fledermaus: Wie findet sie den Weg?</a></h3>
           <p>Wie die Fledermaus mit Rufen und Echos im Dunkeln Weg und Beute findet.</p>
+          
           <div class="panel"><img class="frame__img" src="../img/tier-fledermaus-1200.jpg" srcset="../img/tier-fledermaus-600.jpg 600w, ../img/tier-fledermaus-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Eine Fledermaus mit braunem Fell und gefalteten Flügeln" loading="lazy" data-source="client" data-subject="Figur Fledermaus"></div>
         </article>
         <article class="card card--row card--open card--link span-4">
           <h3><a href="pinguin/">Kaiserpinguin: Warum watschelt er?</a></h3>
           <p>Warum der Kaiserpinguin watschelt, auf dem Bauch rutscht und im Wasser so schnell ist.</p>
+          
           <div class="panel"><img class="frame__img" src="../img/tier-pinguin-1200.jpg" srcset="../img/tier-pinguin-600.jpg 600w, ../img/tier-pinguin-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 410px" alt="Ein Kaiserpinguin mit schwarzem Kopf und gelben Flecken am Hals" loading="lazy" data-source="client" data-subject="Figur Pinguin"></div>
         </article>
       </div>
@@ -446,5 +479,6 @@ if (kopf && toggle) {
   if (leiste && fuss.length && 'IntersectionObserver' in window) { const sichtbar = new Set(); const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? sichtbar.add(e.target) : sichtbar.delete(e.target)); leiste.style.visibility = sichtbar.size ? 'hidden' : ''; }); fuss.forEach(x => io.observe(x)); }
 })();
 </script>
+<!--folge-js--><script>document.querySelectorAll("[data-ab]").forEach(function(e){var t=Date.parse(e.dataset.ab)-Date.now(),g=function(){var v=e.querySelector("template");if(v)e.innerHTML=v.innerHTML;e.removeAttribute("data-ab")};if(t<=0)g();else if(t<2147483647)setTimeout(g,t)})</script><!--/folge-js-->
 </body>
 </html>
